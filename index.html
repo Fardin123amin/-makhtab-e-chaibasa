@@ -506,6 +506,13 @@ body.night-mode .contribution-route{background:#090909;border-color:#a72a35}
 body.night-mode .route-heading,body.night-mode .route-line{color:#fff}
 body.night-mode .route-line b{color:#ff5965}
 @media(max-width:520px){.contribution-route{padding:12px 8px}.route-line{gap:5px;font-size:10px}.route-line b{font-size:14px}}
+
+/* Restore the original forest-green identity on community cards in day mode */
+body:not(.night-mode) .community-card{background:linear-gradient(145deg,#174b39 0%,#0b2c23 100%);border-color:#c9a45d;box-shadow:0 5px 0 #09251d,0 13px 24px #26382b20,inset 0 1px 0 #ffffff24;color:#f6f1e5}
+body:not(.night-mode) .community-card>strong{color:#f0d38b;text-shadow:0 1px #10291f}
+body:not(.night-mode) .community-card h3{color:#fff4dc}
+body:not(.night-mode) .community-card p{color:#d9e1d8}
+body:not(.night-mode) .community-card:after{border-color:#d9bd7940;box-shadow:0 0 0 12px #d9bd7910,0 0 0 24px #d9bd7908}
 </style>
 </head>
 <body>
