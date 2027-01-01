@@ -574,6 +574,42 @@ body.night-mode .insha-allah{color:#ff5965;text-shadow:0 2px 12px #ff596535}
  .inspiration-book .inspiration-card:last-child{border-radius:0 0 5px 5px}
 }
 
+
+/* Give the open book a real three-dimensional viewing angle */
+.inspiration-grid.inspiration-book{
+  transform:perspective(1100px) rotateX(7deg) rotateY(-3deg) rotateZ(-.5deg);
+  transform-style:preserve-3d;
+  transform-origin:50% 55%;
+  margin-top:38px;
+  margin-bottom:28px;
+  box-shadow:0 3px 0 #29170f,0 8px 0 #553321,0 15px 0 #2f1d15,0 34px 48px #0006,inset 0 1px 0 #f8e6bd,inset 0 -3px 8px #44271955;
+  transition:transform .45s ease,box-shadow .45s ease;
+}
+.inspiration-grid.inspiration-book:hover{
+  transform:perspective(1100px) rotateX(3deg) rotateY(-1deg) translateY(-4px);
+  box-shadow:0 3px 0 #29170f,0 8px 0 #553321,0 15px 0 #2f1d15,0 40px 55px #0007,inset 0 1px 0 #f8e6bd,inset 0 -3px 8px #44271955;
+}
+.inspiration-book .inspiration-card:first-child{
+  transform:perspective(900px) rotateY(3deg);
+  transform-origin:right center;
+}
+.inspiration-book .inspiration-card:last-child{
+  transform:perspective(900px) rotateY(-3deg);
+  transform-origin:left center;
+}
+.inspiration-grid.inspiration-book:before{
+  transform:translateX(-50%) translateZ(12px);
+}
+@media(max-width:700px){
+ .inspiration-grid.inspiration-book{
+  transform:perspective(900px) rotateX(3deg) rotateY(0) rotateZ(0);
+  margin-top:28px;margin-bottom:22px;
+ }
+ .inspiration-grid.inspiration-book:hover{transform:perspective(900px) rotateX(2deg) translateY(-2px)}
+ .inspiration-book .inspiration-card:first-child,
+ .inspiration-book .inspiration-card:last-child{transform:none}
+}
+
 </style>
 </head>
 <body>
