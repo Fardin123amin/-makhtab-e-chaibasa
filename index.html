@@ -610,6 +610,55 @@ body.night-mode .insha-allah{color:#ff5965;text-shadow:0 2px 12px #ff596535}
  .inspiration-book .inspiration-card:last-child{transform:none}
 }
 
+
+/* On narrow screens, present the Qur'an and Sunnah as two separate miniature books */
+@media(max-width:700px){
+ .inspiration-grid.inspiration-book{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:22px;
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+  transform:none;
+ }
+ .inspiration-grid.inspiration-book:before,
+ .inspiration-grid.inspiration-book:after{display:none}
+ .inspiration-book .inspiration-card,
+ .inspiration-book .inspiration-card:first-child,
+ .inspiration-book .inspiration-card:last-child{
+  position:relative;
+  margin:0 5px;
+  padding:25px 20px 23px;
+  border:1px solid #b68b50;
+  border-radius:8px 13px 10px 8px;
+  background:
+   repeating-linear-gradient(0deg,#9b78400a 0,#9b78400a 1px,transparent 1px,transparent 5px),
+   linear-gradient(100deg,#e7d4ae 0%,#fff6e1 10%,#f7ebd2 86%,#e2cda4 100%);
+  color:#26382d;
+  box-shadow:
+   0 3px 0 #70452b,
+   0 6px 0 #3b2419,
+   0 12px 20px #0004,
+   inset 0 1px 0 #fff,
+   inset 5px 0 10px #9b78401c,
+   inset -7px 0 12px #6a47221a;
+  transform:perspective(800px) rotateX(4deg) rotateY(-1deg);
+ }
+ .inspiration-book .inspiration-card:before{
+  content:"";position:absolute;left:9px;right:9px;top:7px;height:5px;
+  border-top:1px solid #b89a68;border-bottom:1px solid #d8c49b;
+  opacity:.75;pointer-events:none;
+ }
+ .inspiration-book .inspiration-card:after{
+  content:"";position:absolute;left:10px;right:10px;bottom:6px;height:7px;
+  background:repeating-linear-gradient(180deg,#bda77f 0,#bda77f 1px,#f6ebd5 1px,#f6ebd5 2px);
+  border-radius:0 0 4px 4px;opacity:.8;pointer-events:none;
+ }
+}
+
 </style>
 </head>
 <body>
