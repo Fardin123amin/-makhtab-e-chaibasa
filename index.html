@@ -926,7 +926,20 @@ document.getElementById("deenBack").addEventListener("click",()=>{document.body.
 let zikrCount=0;
 const zikrCountEl=document.getElementById("zikrCount"),zikrTargetEl=document.getElementById("zikrTarget"),zikrTargetLabel=document.getElementById("zikrTargetLabel");
 function renderZikr(){zikrCountEl.textContent=zikrCount;zikrTargetLabel.textContent=zikrTargetEl.value==="custom"?"—":zikrTargetEl.value}
-document.getElementById("zikrTap").addEventListener("click",()=>{zikrCount++;renderZikr();if(zikrTargetEl.value!=="custom"&&zikrCount===Number(zikrTargetEl.value))document.getElementById("zikrMessage").textContent="Alhamdulillah — target reached. May Allah accept it."});
+let zikrAudioContext=null;
+function playZikrTapSound(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!zikrAudioContext)zikrAudioContext=new AudioCtx();
+  if(zikrAudioContext.state==="suspended")zikrAudioContext.resume();
+  const ctx=zikrAudioContext,osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;
+  osc.type="sine";osc.frequency.setValueAtTime(880,now);osc.frequency.exponentialRampToValueAtTime(660,now+0.045);
+  gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.12,now+0.006);gain.gain.exponentialRampToValueAtTime(0.0001,now+0.075);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+0.08);
+ }catch(e){/* Sound is optional; counting must always work. */}
+}
+document.getElementById("zikrTap").addEventListener("click",()=>{playZikrTapSound();zikrCount++;renderZikr();if(zikrTargetEl.value!=="custom"&&zikrCount===Number(zikrTargetEl.value))document.getElementById("zikrMessage").textContent="Alhamdulillah — target reached. May Allah accept it."});
 document.getElementById("zikrReset").addEventListener("click",()=>{zikrCount=0;renderZikr();document.getElementById("zikrMessage").textContent="May Allah accept your remembrance."});
 zikrTargetEl.addEventListener("change",renderZikr);
 function qiblaBearing(lat,lon){const rad=Math.PI/180,phi=21.4225*rad,lambda=39.8262*rad,p=lat*rad,l=lon*rad;const y=Math.sin(lambda-l),x=Math.cos(p)*Math.tan(phi)-Math.sin(p)*Math.cos(lambda-l);return (Math.atan2(y,x)/rad+360)%360}
