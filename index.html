@@ -352,6 +352,61 @@ body.night-mode .theme-toggle{background:linear-gradient(180deg,#a96869,#80494f)
 @media(max-width:700px){
  body.night-mode .stat{border-bottom-color:#4a393d}
 }
+
+/* Final night mode: strict black, red and high-contrast white text */
+body.night-mode{
+ --forest:#080808;--green:#171717;--cream:#101010;--gold:#e12636;
+ --ink:#f5f5f5;--muted:#d0d0d0;
+ background:#101010!important;color:#f5f5f5!important;color-scheme:dark;
+}
+body.night-mode main,body.night-mode section:not(.support){background:#101010!important;color:#f5f5f5}
+body.night-mode .soft,body.night-mode .gallery-section{background:#171717!important}
+body.night-mode header{background:linear-gradient(180deg,#202020,#080808)!important;border-color:#b51e2c!important;box-shadow:0 5px 0 #000,0 12px 26px #000!important}
+body.night-mode header:after{background:linear-gradient(90deg,transparent,#e12636,transparent)}
+body.night-mode .brand{background:#151515;border-color:#a51b29}
+body.night-mode .brand b,body.night-mode .brand small{color:#fff}
+body.night-mode .seal{background:#1b1b1b;border-color:#e12636;color:#ff5967;box-shadow:inset 0 2px 4px #ffffff12,0 3px 0 #690e18,0 5px 9px #000}
+body.night-mode .navlinks,body.night-mode .languages,body.night-mode .theme-toggle{background:#151515;border-color:#8e1b27;color:#fff}
+body.night-mode .navlinks a,body.night-mode .languages button{color:#fff}
+body.night-mode .navlinks a:hover{background:#d51f31;color:#fff;box-shadow:0 3px 0 #750e19}
+body.night-mode .languages button[aria-pressed="true"],body.night-mode .theme-toggle{background:#b71929;color:#fff;border-color:#ed3949}
+body.night-mode .hero{background:radial-gradient(ellipse at 50% 8%,#461016 0,#22090d 45%,#050505 86%)!important}
+body.night-mode .hero:before,body.night-mode .hero:after{border-color:#e1263655;box-shadow:0 0 0 28px #e126360c,0 0 0 58px #e1263608}
+body.night-mode .arch{background:#10090a;border-color:#e12636;box-shadow:0 18px 38px #000,inset 0 1px 0 #ffffff18}
+body.night-mode .arch:after{border-color:#e1263677}
+body.night-mode .bism,body.night-mode .hero .eyebrow{color:#ff6874!important}
+body.night-mode .hero h1,body.night-mode .hero p{color:#fff!important}
+body.night-mode .btn,body.night-mode .btn.share{background:#c51f30!important;border:1px solid #ed3949!important;color:#fff!important;box-shadow:0 5px 0 #650d17,0 10px 20px #000!important}
+body.night-mode .btn:hover{background:#e12636!important}
+body.night-mode .btn.ghost{background:#171717!important;color:#fff!important;border-color:#e12636!important;box-shadow:inset 0 0 0 1px #e1263655}
+body.night-mode main :is(h1,h2,h3,h4,p,span,small,strong,li,label){color:#f2f2f2}
+body.night-mode .about p,body.night-mode .section-head p,body.night-mode .card p,body.night-mode .community-card p,body.night-mode .support p,body.night-mode .class-note small{color:#d6d6d6!important}
+body.night-mode .eyebrow,body.night-mode .stat strong,body.night-mode .card .n,body.night-mode .community-icon,body.night-mode .community-card>strong,body.night-mode .class-note strong{color:#ff5361!important}
+body.night-mode .quote,body.night-mode .class-note{background:#1b1b1b!important;color:#fff!important;border-color:#b51e2c!important;box-shadow:7px 8px 0 #050505,0 16px 28px #000!important}
+body.night-mode .class-note p{color:#f2f2f2!important}
+body.night-mode .card,body.night-mode .community-card,body.night-mode .imam-wide{
+ background:linear-gradient(145deg,#202020,#151515)!important;border:1px solid #4b2429!important;
+ color:#fff!important;box-shadow:0 5px 0 #050505,0 12px 24px #000!important;
+}
+body.night-mode .card:before,body.night-mode .community-card:before{background:linear-gradient(90deg,#9b101e,#f02b3d,#9b101e)!important}
+body.night-mode .card h3,body.night-mode .community-card h3,body.night-mode .imam-wide :is(h3,h4){color:#fff!important}
+body.night-mode .community-card:after{border-color:#e1263625;box-shadow:0 0 0 12px #e1263608,0 0 0 24px #e1263605}
+body.night-mode .stat{border-color:#4a2025!important}
+body.night-mode .stat span{color:#ddd!important}
+body.night-mode .support{background:linear-gradient(145deg,#26090d,#090909 72%)!important;box-shadow:inset 0 1px 0 #e1263655}
+body.night-mode .support .eyebrow{color:#ff6975!important}
+body.night-mode .support h2,body.night-mode .support :is(p,span,strong){color:#fff!important}
+body.night-mode .inspiration-card,body.night-mode .support-point,body.night-mode .join-step{background:#191919!important;border-color:#572027!important;color:#fff!important}
+body.night-mode .inspiration-card :is(p,span,strong),body.night-mode .support-point :is(p,span,strong),body.night-mode .join-step :is(p,span,strong){color:#f2f2f2!important}
+body.night-mode .inspiration-label,body.night-mode .support-point-mark{color:#ff5361!important}
+body.night-mode .gallery-frame{background:#191919!important;border:2px dashed #d12637!important;color:#fff!important;box-shadow:0 5px 0 #050505}
+body.night-mode .gallery-frame .frame-icon{background:#a91525!important;border-color:#f04452!important;color:#fff!important}
+body.night-mode .gallery-frame>span,body.night-mode .gallery-frame small{color:#fff!important}
+body.night-mode footer{background:#050505!important;color:#eee!important;border-top:1px solid #68121d}
+body.night-mode footer *{color:#eee!important}
+body.night-mode a{color:#ff6975}
+body.night-mode .navlinks a,body.night-mode .btn,body.night-mode .brand,body.night-mode .languages button,body.night-mode .theme-toggle{color:#fff!important}
+@media(max-width:700px){body.night-mode .stat{border-bottom-color:#4a2025!important}}
 </style>
 </head>
 <body>
