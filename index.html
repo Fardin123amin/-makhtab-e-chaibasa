@@ -517,6 +517,63 @@ body.night-mode .scene-detail{fill:#f5eeee}
 .sadaqah-flow .barakah-art{margin-inline:auto}
 .insha-allah{margin:12px auto 4px;text-align:center;color:#d7b86e;font-family:serif;font-size:clamp(23px,3vw,32px);font-weight:600;line-height:1.8;letter-spacing:.02em;text-shadow:0 2px 12px #d7b86e35}
 body.night-mode .insha-allah{color:#ff5965;text-shadow:0 2px 12px #ff596535}
+
+/* Realistic leather-bound open-book finish */
+.inspiration-grid.inspiration-book{
+  isolation:isolate;
+  padding:24px 25px 28px;
+  border:1px solid #6f452d;
+  border-radius:15px 19px 16px 13px;
+  background:
+    linear-gradient(90deg,#3b2118 0,#75452b 1.4%,#b58a50 2.6%,#f1e3c4 5%,#e9d8b4 48.9%,#6b472c 49.7%,#3d281f 50%,#7c5736 50.5%,#f4e7c9 52%,#fff4d9 96.5%,#c19a5d 98%,#4a2b1e 100%);
+  box-shadow:0 3px 0 #29170f,0 7px 0 #553321,0 13px 0 #2f1d15,0 25px 42px #0005,inset 0 1px 0 #f8e6bd,inset 0 -3px 8px #44271955;
+}
+.inspiration-grid.inspiration-book:after{
+  content:"";position:absolute;z-index:-1;inset:7px 8px 9px;
+  border:1px solid #d2b477;border-radius:9px 13px 11px 8px;
+  box-shadow:inset 0 0 0 2px #70452b,inset 0 0 18px #2d190f55;
+  pointer-events:none;
+}
+.inspiration-grid.inspiration-book:before{
+  z-index:3;top:12px;bottom:15px;width:23px;
+  background:linear-gradient(90deg,#38201699 0,#8d6944 20%,#f5e7c8 48%,#765033 70%,#2f1b13 100%);
+  box-shadow:0 0 13px #38211655;border-radius:45%;
+}
+.inspiration-book .inspiration-card{
+  padding:29px 31px 26px;
+  background:
+    repeating-linear-gradient(0deg,#9b78400a 0,#9b78400a 1px,transparent 1px,transparent 5px),
+    linear-gradient(100deg,#f3e6c8 0%,#fff8e7 17%,#f8edda 82%,#e9d7b5 100%);
+  color:#26382d;
+  box-shadow:inset 0 0 28px #9b78401c,inset 0 1px 0 #fff;
+}
+.inspiration-book .inspiration-card:first-child{
+  border-radius:5px 0 0 5px;
+  background:
+    repeating-linear-gradient(0deg,#9b78400a 0,#9b78400a 1px,transparent 1px,transparent 5px),
+    linear-gradient(100deg,#e6d2aa,#fff5df 22%,#f5e8cd 100%);
+  box-shadow:inset -18px 0 24px -23px #382315,inset 0 0 25px #a27c4320;
+}
+.inspiration-book .inspiration-card:last-child{
+  border-radius:0 5px 5px 0;
+  background:
+    repeating-linear-gradient(0deg,#9b78400a 0,#9b78400a 1px,transparent 1px,transparent 5px),
+    linear-gradient(100deg,#f6ead1 0%,#fff7e5 78%,#e4d0a8 100%);
+  box-shadow:inset 18px 0 24px -23px #382315,inset 0 0 25px #a27c4320;
+}
+.inspiration-book .inspiration-label{color:#85612e;font-weight:700;letter-spacing:1.35px}
+.inspiration-book .inspiration-ar{color:#183d30;text-shadow:0 1px 0 #fff8;font-size:clamp(20px,2.35vw,27px)}
+.inspiration-book .inspiration-translation{color:#354638}
+.inspiration-book .inspiration-source{color:#805a28;border-top:1px solid #c9b17e}
+@media(max-width:700px){
+ .inspiration-grid.inspiration-book{padding:18px 16px 21px;background:linear-gradient(90deg,#432719,#a77c47 2%,#f0dfbc 7%,#fff1d1 93%,#9b7040 98%,#3d2419);box-shadow:0 3px 0 #29170f,0 8px 0 #553321,0 16px 28px #0005,inset 0 1px 0 #f8e6bd}
+ .inspiration-grid.inspiration-book:after{inset:6px}
+ .inspiration-grid.inspiration-book:before{top:50%;bottom:auto;left:13px;right:13px;width:auto;height:18px;transform:translateY(-50%);background:linear-gradient(180deg,#38201699,#8d6944 20%,#f5e7c8 48%,#765033 70%,#2f1b13);box-shadow:0 0 10px #38211655}
+ .inspiration-book .inspiration-card{padding:24px 17px}
+ .inspiration-book .inspiration-card:first-child{border-radius:5px 5px 0 0}
+ .inspiration-book .inspiration-card:last-child{border-radius:0 0 5px 5px}
+}
+
 </style>
 </head>
 <body>
