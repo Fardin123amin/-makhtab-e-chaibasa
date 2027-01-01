@@ -773,6 +773,80 @@ body.night-mode .compass-ring{background:repeating-conic-gradient(from 0deg,#d05
 @media(max-width:760px){.deen-topbar{padding:0 12px}.deen-top-note{display:none}.deen-section{padding:22px 16px}.dua-list{grid-template-columns:1fr}.prayer-times{grid-template-columns:repeat(3,minmax(0,1fr))}.location-panel{align-items:flex-start;flex-wrap:wrap}.location-button{margin-left:38px}.qibla-panel{flex-direction:column;gap:18px;text-align:center}.qibla-info{max-width:100%}}
 @media(max-width:390px){.deen-mode-launch span{display:none}.deen-welcome{padding-top:38px}.zikr-panel{padding:18px 12px}}
 
+/* Deen Companion readability and refined colour system */
+.deen-mode-view{background:linear-gradient(180deg,#f2ead8 0%,#fbf8ef 34%,#eee5d2 100%);color:#20372b}
+.deen-topbar{background:linear-gradient(110deg,#092b21,#174b39 62%,#245b43);border-bottom:1px solid #b89552}
+.deen-brand{color:#f2d99a}
+.deen-back{border-color:#d9bd7a;color:#fff;background:#ffffff0c}
+.deen-welcome{padding-top:58px}
+.deen-kicker,.deen-section-heading>span{color:#805c22;letter-spacing:2.2px}
+.deen-welcome h1{color:#123c2b;text-shadow:0 1px #fff}
+.deen-welcome p,.deen-section-heading p{color:#43594b;font-size:15px;line-height:1.8}
+.deen-section{background:linear-gradient(145deg,#fffefa,#f3ead7);border:1px solid #cbb783;box-shadow:0 5px 0 #d9c9a5,0 16px 34px #243b2c16}
+.deen-section-heading h2{color:#173f2d}
+.dua-item{background:linear-gradient(145deg,#fffefa,#f4ead5);border-color:#d1bd8d;box-shadow:0 3px 0 #dfd0ae,0 8px 18px #4b3b1b0b}
+.dua-tag{color:#76531f}
+.dua-ar{color:#123d2d;line-height:2.2}
+.dua-meaning{color:#344b3b;font-size:14px;line-height:1.85}
+.dua-item small{color:#735a2c;font-size:12px}
+.zikr-panel{background:linear-gradient(145deg,#fffefa,#eee2c4);border-color:#c7ad70;box-shadow:inset 0 1px #fff,0 12px 26px #3e301b18}
+.zikr-select-wrap label,.zikr-target-control label{color:#4b503e;font-size:12px;font-weight:700}
+.zikr-select-wrap select,.zikr-target-control select{background:#fffdf7;color:#203b2d;border-color:#bba36c;font-size:14px}
+.zikr-count{color:#123f2c;font-size:68px}
+.zikr-target{color:#665532;font-size:13px}
+.zikr-tap{background:linear-gradient(145deg,#286849,#0b3024);box-shadow:0 5px 0 #08251c,0 9px 18px #123b2b25}
+.zikr-reset{background:#fffdf7;color:#46391f;border-color:#bba36c}
+.zikr-panel>p{color:#705521;font-size:13px}
+.location-panel{background:linear-gradient(110deg,#e9e0c9,#f5eedf);border-color:#c8b47e}
+.location-panel strong{color:#183d2c}
+.location-panel p{color:#405344;font-size:13px;line-height:1.7}
+.location-button{background:linear-gradient(145deg,#286849,#0b3024);box-shadow:0 3px 0 #08251c}
+.prayer-time{background:#fffdf7;border-color:#d0bf96}
+.prayer-time span{color:#6c5426;font-size:12px;font-weight:700}
+.prayer-time strong{color:#183e2d;font-size:19px}
+.prayer-placeholder{color:#51472f;border-color:#bca875;font-size:14px}
+.deen-footnote,.deen-disclaimer{color:#5c604f;font-size:12px;line-height:1.8}
+.qibla-info>span{color:#76531f}
+.qibla-info strong{color:#153e2d}
+.qibla-info p{color:#344b3b;font-size:14px;line-height:1.8}
+.qibla-info small{color:#5d604f;font-size:12px;line-height:1.8}
+.deen-mode-view button:focus-visible,.deen-mode-view select:focus-visible{outline:3px solid #c49b43;outline-offset:3px}
+body.night-mode .deen-mode-view{background:linear-gradient(180deg,#160f10,#090909 58%,#120d0e);color:#f5eeee}
+body.night-mode .deen-topbar{background:linear-gradient(110deg,#050505,#17090a);border-bottom:1px solid #a51f28}
+body.night-mode .deen-brand{color:#ffb0b0}
+body.night-mode .deen-back{border-color:#a83239;color:#fff;background:#240d0f}
+body.night-mode .deen-kicker,body.night-mode .deen-section-heading>span{color:#ff9999}
+body.night-mode .deen-welcome h1,body.night-mode .deen-section-heading h2,body.night-mode .qibla-info strong{color:#ff8b91}
+body.night-mode .deen-welcome p,body.night-mode .deen-section-heading p,body.night-mode .deen-footnote,body.night-mode .deen-disclaimer{color:#e0d0d0}
+body.night-mode .deen-section{background:linear-gradient(145deg,#211719,#100d0e);border-color:#713036;box-shadow:0 5px 0 #080808,0 16px 34px #0009}
+body.night-mode .dua-item{background:linear-gradient(145deg,#291b1d,#171112);border-color:#713036;box-shadow:0 3px 0 #10090a}
+body.night-mode .dua-tag,body.night-mode .dua-item small{color:#ffaaaa}
+body.night-mode .dua-ar{color:#ffe0df}
+body.night-mode .dua-meaning{color:#f0dddd}
+body.night-mode .zikr-panel{background:linear-gradient(145deg,#281b1d,#130f10);border-color:#713036}
+body.night-mode .zikr-select-wrap label,body.night-mode .zikr-target-control label{color:#f0dada}
+body.night-mode .zikr-select-wrap select,body.night-mode .zikr-target-control select{background:#170f10;color:#fff;border-color:#8d3339}
+body.night-mode .zikr-count{color:#ff8b91}
+body.night-mode .zikr-target,body.night-mode .zikr-panel>p{color:#f0bfc1}
+body.night-mode .zikr-tap,body.night-mode .location-button{background:linear-gradient(145deg,#bd303a,#74151d);box-shadow:0 5px 0 #4b0c12}
+body.night-mode .zikr-reset{background:#1a1112;color:#fff;border-color:#8d3339}
+body.night-mode .location-panel{background:linear-gradient(110deg,#241719,#171011);border-color:#713036}
+body.night-mode .location-panel strong,body.night-mode .prayer-time strong{color:#fff}
+body.night-mode .location-panel p{color:#e6d1d1}
+body.night-mode .prayer-time{background:#1c1314;border-color:#713036}
+body.night-mode .prayer-time span{color:#ffb0b0}
+body.night-mode .prayer-placeholder{color:#f0dada;border-color:#8d3339}
+body.night-mode .qibla-info>span{color:#ffaaaa}
+body.night-mode .qibla-info p,body.night-mode .qibla-info small{color:#e6d1d1}
+body.night-mode .qibla-compass{background:radial-gradient(circle,#271b1c,#120d0e);box-shadow:0 8px 24px #0009,inset 0 0 0 7px #713036,inset 0 0 0 9px #281719}
+body.night-mode .compass-ring:before{background:#1c1213;border-color:#713036}
+body.night-mode .compass-n,body.night-mode .compass-e,body.night-mode .compass-s,body.night-mode .compass-w{color:#ffd0d0}
+body.night-mode .compass-centre{background:#a51f28}
+body.night-mode .needle-tail{border-top-color:#d5a0a0}
+body.night-mode .deen-mode-view button:focus-visible,body.night-mode .deen-mode-view select:focus-visible{outline-color:#ff7777}
+@media(max-width:600px){.deen-welcome{padding:42px 8px 28px}.deen-section{padding:22px 17px;margin:17px 0 26px}.deen-section-heading h2{font-size:26px}.dua-item{padding:17px 15px}.dua-meaning{font-size:14px}.prayer-time{padding:13px 5px}.prayer-time strong{font-size:17px}}
+
+
 </style>
 </head>
 <body>
