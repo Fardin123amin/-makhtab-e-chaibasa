@@ -921,8 +921,23 @@ document.querySelectorAll(".teacher-toggle").forEach(button=>button.addEventList
 
 /* Deen Companion interactions */
 const deenMode=document.getElementById("deenMode");
-document.getElementById("deenModeLaunch").addEventListener("click",()=>{deenMode.hidden=false;document.body.classList.add("deen-mode-active");window.scrollTo(0,0)});
-document.getElementById("deenBack").addEventListener("click",()=>{document.body.classList.remove("deen-mode-active");deenMode.hidden=true;window.scrollTo(0,0)});
+function setDeenMode(active){
+ deenMode.hidden=!active;
+ document.body.classList.toggle("deen-mode-active",active);
+ if(active)window.scrollTo(0,0);
+}
+document.getElementById("deenModeLaunch").addEventListener("click",()=>{
+ if(location.hash!=="#deen-companion")history.pushState({deenMode:true},"","#deen-companion");
+ setDeenMode(true);
+});
+document.getElementById("deenBack").addEventListener("click",()=>{
+ if(location.hash==="#deen-companion")history.pushState({deenMode:false},"",location.pathname+location.search);
+ setDeenMode(false);
+});
+function syncDeenModeFromUrl(){setDeenMode(location.hash==="#deen-companion");}
+window.addEventListener("popstate",syncDeenModeFromUrl);
+window.addEventListener("hashchange",syncDeenModeFromUrl);
+syncDeenModeFromUrl();
 let zikrCount=0;
 const zikrCountEl=document.getElementById("zikrCount"),zikrTargetEl=document.getElementById("zikrTarget"),zikrTargetLabel=document.getElementById("zikrTargetLabel");
 function renderZikr(){zikrCountEl.textContent=zikrCount;zikrTargetLabel.textContent=zikrTargetEl.value==="custom"?"—":zikrTargetEl.value}
