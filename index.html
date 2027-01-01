@@ -456,6 +456,30 @@ body.lang-ur .flow-arrow:after{right:auto;left:0;transform:rotate(225deg)}
 @media(max-width:560px){.flow-node{animation:nodeFloat 3.8s ease-in-out infinite}.flow-arrow{height:28px;background:linear-gradient(180deg,#d8bd7944,#f5df9b,#d8bd7944);box-shadow:0 0 10px #e7ce8d55}.flow-arrow:before{animation:flowSparkVertical 1.9s ease-in-out infinite}.flow-arrow:nth-of-type(4):before{animation-delay:.95s}}
 @media(prefers-reduced-motion:reduce){.sadaqah-flow,.sadaqah-flow:before,.sadaqah-flow:after,.flow-node,.flow-node:after,.flow-symbol,.flow-arrow:before{animation:none!important}.flow-node{transform:none!important}}
 
+
+/* Cinematic sadaqah story: wealth shared, sincerity, beneficial growth */
+.barakah-scene{position:relative;max-width:820px;margin:12px auto 25px;padding:8px 0;perspective:1000px}
+.barakah-art{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 12px 22px #0003)}
+.barakah-art .wealth-emblem,.barakah-art .giving-emblem,.barakah-art .growth-emblem{transform-box:fill-box;transform-origin:center;animation:emblemHover 4s ease-in-out infinite}
+.barakah-art .giving-emblem{animation-delay:.7s}
+.barakah-art .growth-emblem{animation-delay:1.4s}
+.barakah-art .river-dash{animation:riverFlow 2.4s linear infinite}
+.barakah-art .tree-trunk{stroke-dasharray:90;stroke-dashoffset:90;animation:treeGrow 2.4s .5s ease-out forwards}
+.barakah-art .tree-leaves{transform-box:fill-box;transform-origin:50% 100%;animation:leavesBloom 1.5s 1.7s cubic-bezier(.2,.8,.2,1) both}
+.barakah-art .scene-stars circle{animation:starPulse 2.2s ease-in-out infinite}
+.barakah-art .scene-stars circle:nth-child(2n){animation-delay:.7s}
+.flow-node{backdrop-filter:blur(5px)}
+.flow-node:first-child{border-color:#d7b66d99}
+.flow-node:nth-of-type(3){border-color:#ead08a}
+.flow-node:nth-of-type(5){border-color:#c2cf91}
+@keyframes emblemHover{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes riverFlow{to{stroke-dashoffset:-80}}
+@keyframes treeGrow{to{stroke-dashoffset:0}}
+@keyframes leavesBloom{0%{opacity:0;scale:.15}75%{opacity:1;scale:1.15}100%{opacity:1;scale:1}}
+@keyframes starPulse{0%,100%{opacity:.25;scale:.6}50%{opacity:1;scale:1.8}}
+@media(max-width:560px){.barakah-scene{margin:4px auto 18px;padding:0}.barakah-art{width:112%;max-width:none;margin-left:-6%}.flow-track{gap:7px}.flow-node{padding:13px 7px}}
+@media(prefers-reduced-motion:reduce){.barakah-art *{animation:none!important}.barakah-art .tree-trunk{stroke-dashoffset:0}}
+
 </style>
 </head>
 <body>
@@ -478,6 +502,35 @@ body.lang-ur .flow-arrow:after{right:auto;left:0;transform:rotate(225deg)}
 <div class="sadaqah-flow" aria-label="A visual reminder about sadaqah and barakah">
 <h3 data-i18n="sadaqahFlowTitle">From our earnings to sadaqah, seeking barakah</h3>
 <p data-i18n="sadaqahFlowIntro">A portion of what we earn can be shared in sadaqah. We give sincerely and hope for the barakah Allah places in it.</p>
+<div class="barakah-scene" role="img" aria-label="An artistic illustration of wealth shared in sadaqah, sincerity, and the growth of beneficial knowledge">
+<svg class="barakah-art" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="goldRiver" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b98a42" stop-opacity=".1"/><stop offset=".48" stop-color="#ffe7a0"/><stop offset="1" stop-color="#d5ad60" stop-opacity=".2"/></linearGradient>
+ <radialGradient id="coinGold"><stop stop-color="#fff3bd"/><stop offset=".55" stop-color="#d9b45f"/><stop offset="1" stop-color="#91652d"/></radialGradient>
+ <filter id="goldGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M100 174 C245 34 335 245 450 150 S665 40 800 160" fill="none" stroke="#d9b86e" stroke-opacity=".14" stroke-width="22"/>
+<path d="M100 174 C245 34 335 245 450 150 S665 40 800 160" fill="none" stroke="url(#goldRiver)" stroke-width="2.5" stroke-dasharray="7 10"/>
+<path d="M100 174 C245 34 335 245 450 150 S665 40 800 160" fill="none" stroke="#f7dc91" stroke-width="1" stroke-dasharray="2 18" class="river-dash"/>
+<g class="wealth-emblem" transform="translate(105 166)" filter="url(#goldGlow)">
+ <circle r="48" fill="#123b2d" stroke="#d9b86e" stroke-width="2"/><circle r="38" fill="none" stroke="#d9b86e" stroke-opacity=".65"/>
+ <path d="M-17 -13h34v27h-34z M-10 -20h20v7h-20z" fill="none" stroke="#f3d991" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M-10 -1h20M-10 7h13" stroke="#f3d991" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g class="giving-emblem" transform="translate(450 150)" filter="url(#goldGlow)">
+ <circle r="61" fill="#123b2d" stroke="#e5c779" stroke-width="2"/><circle r="51" fill="none" stroke="#e5c779" stroke-opacity=".45" stroke-dasharray="3 7"/>
+ <path d="M-29 12 Q-17 -4 -3 10 Q8 21 22 5 M-28 13 Q-12 32 4 26 Q18 22 29 8" fill="none" stroke="#e9d294" stroke-width="5" stroke-linecap="round"/>
+ <path d="M0 -25 C-25 -42 -39 -12 0 15 C39 -12 25 -42 0 -25Z" fill="#d8b76b" stroke="#fff0bb" stroke-width="1.5"/>
+</g>
+<g class="growth-emblem" transform="translate(800 156)" filter="url(#goldGlow)">
+ <circle r="55" fill="#123b2d" stroke="#d9b86e" stroke-width="2"/>
+ <path class="tree-trunk" d="M0 31V-18 M0 4L-22 -17 M0 -4L23 -28 M-13 -8L-28 -28 M15 -18L30 -38" fill="none" stroke="#e6cb83" stroke-width="5" stroke-linecap="round"/>
+ <g class="tree-leaves" fill="#b8c88a" stroke="#f0dda0" stroke-width="1"><ellipse cx="-28" cy="-31" rx="12" ry="7" transform="rotate(30 -28 -31)"/><ellipse cx="-20" cy="-18" rx="12" ry="7" transform="rotate(-25 -20 -18)"/><ellipse cx="29" cy="-41" rx="13" ry="8" transform="rotate(30 29 -41)"/><ellipse cx="21" cy="-26" rx="12" ry="7" transform="rotate(-25 21 -26)"/><ellipse cx="0" cy="-32" rx="13" ry="8"/></g>
+ <path d="M-31 33H31" stroke="#e6cb83" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g class="travelling-light" filter="url(#goldGlow)"><circle r="6" fill="#fff1b8"><animateMotion dur="4s" repeatCount="indefinite" path="M100 174 C245 34 335 245 450 150 S665 40 800 160"/></circle><circle r="3.5" fill="#f6d77e"><animateMotion dur="4s" begin="-1.3s" repeatCount="indefinite" path="M100 174 C245 34 335 245 450 150 S665 40 800 160"/></circle><circle r="2.5" fill="#fff"><animateMotion dur="4s" begin="-2.6s" repeatCount="indefinite" path="M100 174 C245 34 335 245 450 150 S665 40 800 160"/></circle></g>
+<g class="scene-stars" fill="#f4d98d"><circle cx="235" cy="55" r="2"/><circle cx="335" cy="265" r="2.5"/><circle cx="595" cy="55" r="2"/><circle cx="690" cy="245" r="2.5"/><circle cx="510" cy="35" r="1.5"/></g>
+</svg></div>
 <div class="flow-track">
 <div class="flow-node"><span class="flow-symbol" aria-hidden="true">₹</span><strong data-i18n="flowEarnings">Our earnings</strong><small data-i18n="flowEarningsNote">A portion, according to our means</small></div>
 <span class="flow-arrow" aria-hidden="true"></span>
