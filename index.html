@@ -921,6 +921,95 @@ body.night-mode .menu-trigger:after{border-color:#e0313155}
 body.night-mode .menu-trigger span{background:#ff858b}
 @media(max-width:700px){.menu-trigger{width:30px;height:30px;flex-basis:30px}.menu-trigger span{width:12px}.menu-trigger span:nth-child(2){width:8px}.nav-brand-group{gap:10px}}
 
+
+/* ═══ Premium visual refinement · Makhtab-e-Chaibasa ═══ */
+:root{
+ --forest:#103d2e;--green:#1c5940;--cream:#f7f1e4;--gold:#d6b66c;--ink:#172b23;--muted:#68776d;
+ --premium-shadow:0 18px 42px #09291b1c,0 4px 12px #09291b12;
+ --premium-edge:inset 0 1px 0 #ffffffa6,0 1px 0 #bda66a30;
+}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{background:linear-gradient(180deg,#f5f0e4 0%,#fbf8f0 38%,#f1eadb 100%);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:#d8bd7d;color:#102d21}
+header{position:sticky;top:0;z-index:80;background:linear-gradient(110deg,#123e2eF5,#1b523bF2 58%,#103526F5);backdrop-filter:blur(16px);border-bottom:1px solid #d7bd7a80;box-shadow:0 8px 28px #071d1425}
+header:after{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,#d8bd7a,#f0dfa9,#d8bd7a,transparent);opacity:.8}
+.nav{height:78px}
+.brand b{font-family:Georgia,serif;font-weight:600;letter-spacing:.015em;text-shadow:0 2px 12px #0003}
+.brand small{color:#e0d1a9}
+.seal{background:radial-gradient(circle at 35% 25%,#ffffff20,#ffffff04 62%,#0002);box-shadow:inset 0 1px 4px #fff3,0 4px 12px #0003}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#397453 0%,#1a513a 38%,#0c3024 100%);box-shadow:inset 0 -35px 65px #061d1740}
+.hero:before{opacity:.55;filter:drop-shadow(0 8px 22px #0003)}
+.hero:after{opacity:.65}
+.hero .eyebrow{letter-spacing:.22em;text-transform:uppercase;color:#e5ce91}
+.hero h1{font-family:Georgia,'Times New Roman',serif;text-shadow:0 5px 24px #031b1266;letter-spacing:-.025em}
+.hero p{color:#f0eadb}
+section{position:relative}
+section:not(.support){background:transparent}
+section:not(.hero){padding-top:clamp(54px,7vw,88px);padding-bottom:clamp(54px,7vw,88px)}
+section.soft{background:linear-gradient(145deg,#e9e4d4 0%,#f5f1e7 55%,#e7e1d1 100%)}
+section.support{background:radial-gradient(ellipse at 50% 0%,#286247,#123e2e 58%,#0a2a20);box-shadow:inset 0 1px 0 #ffffff20,inset 0 22px 55px #041c1430}
+h2,h3{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.018em}
+section h2{color:#173d2d}
+section .eyebrow,section .section-eyebrow{color:#9a793d;letter-spacing:.16em}
+.wrap{width:min(1160px,calc(100% - 42px))}
+.card,.community-card,.support-panel,.inspiration-card,.zikr-panel,.location-panel,.qibla-panel,.dua-item,.teacher-card,.prayer-time{
+ border:1px solid #b89b5c45!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#fffdf7 0%,#f4efdf 100%)!important;
+ box-shadow:var(--premium-shadow),var(--premium-edge)!important;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s!important;
+}
+.card:hover,.community-card:hover,.inspiration-card:hover,.dua-item:hover,.teacher-card:hover{
+ transform:translateY(-6px) perspective(900px) rotateX(1deg);
+ box-shadow:0 24px 46px #09291b24,0 8px 16px #09291b12,inset 0 1px 0 #fff!important;
+ border-color:#c5a45d99!important;
+}
+.community-card{position:relative;overflow:hidden}
+.community-card:before,.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#c9a45d,#f0dfa8,#c9a45d,transparent);opacity:.8;pointer-events:none}
+.btn,button:not(.menu-trigger):not(.sidebar-close):not([data-lang]){
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.btn{border-radius:9px;box-shadow:0 5px 0 #8c6a35,0 11px 20px #102d211f,inset 0 1px 0 #ffffff80}
+.btn:hover{transform:translateY(-3px);filter:saturate(1.08);box-shadow:0 8px 0 #8c6a35,0 16px 26px #102d2128,inset 0 1px 0 #ffffff90}
+.btn:active{transform:translateY(1px);box-shadow:0 2px 0 #8c6a35,0 5px 10px #102d2118}
+.deen-mode-launch{box-shadow:0 4px 0 #8b6a35,0 8px 18px #061d1735,inset 0 1px 0 #fff!important}
+.gallery-section{background:linear-gradient(135deg,#e9e3d3,#f7f2e7 50%,#e6dfcf)!important}
+.gallery-section .card,.gallery-section .gallery-card{border-radius:17px;overflow:hidden;box-shadow:0 18px 35px #173b2c20}
+footer{background:linear-gradient(110deg,#0b2b20,#164532 55%,#0a281e);border-top:1px solid #d2b46b66;box-shadow:0 -12px 32px #08251914}
+.sidebar-backdrop{backdrop-filter:blur(8px)}
+.site-sidebar{box-shadow:22px 0 65px #061b14a0}
+.site-sidebar .sidebar-links a{border-radius:10px;background:linear-gradient(110deg,#ffffff0c,#ffffff03)}
+.menu-trigger{box-shadow:0 2px 0 #061d17,0 5px 14px #0005,inset 0 1px 2px #ffffff55}
+:focus-visible{outline:3px solid #d8b96d!important;outline-offset:3px}
+.deen-mode-view{background:radial-gradient(ellipse at 50% -10%,#fff9e9 0,#eee5d1 44%,#f7f2e7 100%)}
+.deen-mode-view .deen-section{background:transparent}
+.deen-mode-view .dua-item,.deen-mode-view .zikr-panel,.deen-mode-view .location-panel,.deen-mode-view .qibla-panel,.deen-mode-view .prayer-time{border-radius:15px!important}
+.deen-mode-view button{border-radius:10px}
+@media(hover:none){.card:hover,.community-card:hover,.inspiration-card:hover,.dua-item:hover,.teacher-card:hover{transform:none}}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 30px)}
+ .nav{height:68px}
+ section:not(.hero){padding-top:52px;padding-bottom:52px}
+ .card,.community-card,.support-panel,.inspiration-card{border-radius:13px!important}
+ .hero{box-shadow:inset 0 -20px 45px #061d1740}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.community-card,.inspiration-card,.dua-item,.teacher-card,.btn{transition:none!important}}
+/* Night mode remains deliberately black and red */
+body.night-mode{--forest:#090909;--green:#191919;--cream:#111;--gold:#e03131;--ink:#f0eaea;--muted:#c2b6b6;background:#090909;color:#f0eaea}
+body.night-mode header{background:linear-gradient(110deg,#090909f5,#201012f5 58%,#090909f5);border-color:#a51f28;box-shadow:0 8px 28px #000}
+body.night-mode header:after{background:linear-gradient(90deg,transparent,#8d1d25,#ed444c,#8d1d25,transparent)}
+body.night-mode .hero{background:radial-gradient(ellipse at 50% 0%,#4a171b 0%,#211012 48%,#070707 100%)}
+body.night-mode section:not(.support),body.night-mode section.soft,body.night-mode .gallery-section{background:#101010!important}
+body.night-mode section h2,body.night-mode h2,body.night-mode h3{color:#f3eaea}
+body.night-mode .card,body.night-mode .community-card,body.night-mode .support-panel,body.night-mode .inspiration-card,body.night-mode .zikr-panel,body.night-mode .location-panel,body.night-mode .qibla-panel,body.night-mode .dua-item,body.night-mode .teacher-card,body.night-mode .prayer-time{
+ background:linear-gradient(145deg,#202020,#111)!important;border-color:#a92730!important;color:#f2eaea;box-shadow:0 18px 40px #0009,inset 0 1px 0 #ffffff0d!important
+}
+body.night-mode .card:hover,body.night-mode .community-card:hover,body.night-mode .inspiration-card:hover,body.night-mode .dua-item:hover,body.night-mode .teacher-card:hover{box-shadow:0 24px 48px #000c,0 0 0 1px #e0313155!important;border-color:#e03131!important}
+body.night-mode .btn{background:linear-gradient(145deg,#d52d38,#8f1720);border-color:#ed444c;box-shadow:0 5px 0 #641018,0 11px 20px #0009,inset 0 1px 0 #ffffff30}
+body.night-mode .btn:hover{box-shadow:0 8px 0 #641018,0 16px 26px #000b}
+body.night-mode footer{background:linear-gradient(110deg,#080808,#1b0c0e 55%,#080808);border-color:#a51f28}
+body.night-mode .deen-mode-view{background:radial-gradient(ellipse at 50% -10%,#261012,#101010 65%,#080808);color:#f0eaea}
+body.night-mode .deen-mode-view .dua-item,body.night-mode .deen-mode-view .zikr-panel,body.night-mode .deen-mode-view .location-panel,body.night-mode .deen-mode-view .qibla-panel,body.night-mode .deen-mode-view .prayer-time{background:linear-gradient(145deg,#202020,#111)!important;border-color:#a92730!important;color:#f2eaea}
+
 </style>
 </head>
 <body>
