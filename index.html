@@ -480,6 +480,22 @@ body.lang-ur .flow-arrow:after{right:auto;left:0;transform:rotate(225deg)}
 @media(max-width:560px){.barakah-scene{margin:4px auto 18px;padding:0}.barakah-art{width:112%;max-width:none;margin-left:-6%}.flow-track{gap:7px}.flow-node{padding:13px 7px}}
 @media(prefers-reduced-motion:reduce){.barakah-art *{animation:none!important}.barakah-art .tree-trunk{stroke-dashoffset:0}}
 
+
+/* Labels live inside the animated illustration; no separate cards */
+.sadaqah-flow .barakah-scene{margin:8px auto 12px;max-width:900px}
+.sadaqah-flow .scene-title{font:600 20px Arial,sans-serif;fill:#f7e6b8;letter-spacing:.4px}
+.sadaqah-flow .scene-detail{font:12px Arial,sans-serif;fill:#e0dfd3}
+.sadaqah-flow .scene-labels{opacity:0;animation:sceneLabelsAppear 1.2s 0.5s ease-out forwards}
+.sadaqah-flow .wealth-emblem{animation:emblemHover 4s ease-in-out infinite, wealthPulse 3.6s ease-in-out infinite}
+.sadaqah-flow .giving-emblem{animation:emblemHover 4s .7s ease-in-out infinite, givingPulse 3.6s 1.2s ease-in-out infinite}
+.sadaqah-flow .growth-emblem{animation:emblemHover 4s 1.4s ease-in-out infinite, growthPulse 4s 2s ease-in-out infinite}
+@keyframes sceneLabelsAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wealthPulse{0%,100%{filter:drop-shadow(0 0 0 #f5d98a00)}50%{filter:drop-shadow(0 0 13px #f5d98a99)}}
+@keyframes givingPulse{0%,100%{filter:drop-shadow(0 0 0 #f5d98a00)}50%{filter:drop-shadow(0 0 20px #f5d98acc)}}
+@keyframes growthPulse{0%,100%{filter:drop-shadow(0 0 0 #d9e6a000)}50%{filter:drop-shadow(0 0 18px #d9e6a0bb)}}
+@media(max-width:560px){.sadaqah-flow .scene-title{font-size:22px}.sadaqah-flow .scene-detail{font-size:15px}.sadaqah-flow .barakah-scene{margin:0 -7px 8px}.sadaqah-flow .barakah-art{width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){.sadaqah-flow .scene-labels{opacity:1;animation:none}}
+
 </style>
 </head>
 <body>
@@ -503,7 +519,7 @@ body.lang-ur .flow-arrow:after{right:auto;left:0;transform:rotate(225deg)}
 <h3 data-i18n="sadaqahFlowTitle">From our earnings to sadaqah, seeking barakah</h3>
 <p data-i18n="sadaqahFlowIntro">A portion of what we earn can be shared in sadaqah. We give sincerely and hope for the barakah Allah places in it.</p>
 <div class="barakah-scene" role="img" aria-label="An artistic illustration of wealth shared in sadaqah, sincerity, and the growth of beneficial knowledge">
-<svg class="barakah-art" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<svg class="barakah-art" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
  <linearGradient id="goldRiver" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b98a42" stop-opacity=".1"/><stop offset=".48" stop-color="#ffe7a0"/><stop offset="1" stop-color="#d5ad60" stop-opacity=".2"/></linearGradient>
  <radialGradient id="coinGold"><stop stop-color="#fff3bd"/><stop offset=".55" stop-color="#d9b45f"/><stop offset="1" stop-color="#91652d"/></radialGradient>
@@ -529,12 +545,18 @@ body.lang-ur .flow-arrow:after{right:auto;left:0;transform:rotate(225deg)}
  <path d="M-31 33H31" stroke="#e6cb83" stroke-width="2" stroke-linecap="round"/>
 </g>
 <g class="travelling-light" filter="url(#goldGlow)"><circle r="6" fill="#fff1b8"><animateMotion dur="4s" repeatCount="indefinite" path="M100 174 C245 34 335 245 450 150 S665 40 800 160"/></circle><circle r="3.5" fill="#f6d77e"><animateMotion dur="4s" begin="-1.3s" repeatCount="indefinite" path="M100 174 C245 34 335 245 450 150 S665 40 800 160"/></circle><circle r="2.5" fill="#fff"><animateMotion dur="4s" begin="-2.6s" repeatCount="indefinite" path="M100 174 C245 34 335 245 450 150 S665 40 800 160"/></circle></g>
+
+<g class="scene-labels" text-anchor="middle">
+ <text x="105" y="252" class="scene-title" data-i18n="flowEarnings">Our earnings</text>
+ <text x="105" y="274" class="scene-detail" data-i18n="flowEarningsNote">A portion, according to our means</text>
+ <text x="450" y="252" class="scene-title" data-i18n="flowSadaqah">Sadaqah</text>
+ <text x="450" y="274" class="scene-detail" data-i18n="flowSadaqahNote">Given with a sincere intention</text>
+ <text x="800" y="252" class="scene-title" data-i18n="flowBarakah">Barakah</text>
+ <text x="800" y="274" class="scene-detail" data-i18n="flowBarakahNote">We ask Allah to bless what remains</text>
+</g>
 <g class="scene-stars" fill="#f4d98d"><circle cx="235" cy="55" r="2"/><circle cx="335" cy="265" r="2.5"/><circle cx="595" cy="55" r="2"/><circle cx="690" cy="245" r="2.5"/><circle cx="510" cy="35" r="1.5"/></g>
 </svg></div>
-<div class="flow-track">
-<div class="flow-node"><span class="flow-symbol" aria-hidden="true">₹</span><strong data-i18n="flowEarnings">Our earnings</strong><small data-i18n="flowEarningsNote">A portion, according to our means</small></div>
-<span class="flow-arrow" aria-hidden="true"></span>
-<div class="flow-node"><span class="flow-symbol" aria-hidden="true">♡</span><strong data-i18n="flowSadaqah">Sadaqah</strong><small data-i18n="flowSadaqahNote">Given with a sincere intention</small></div>
+
 <span class="flow-arrow" aria-hidden="true"></span>
 <div class="flow-node"><span class="flow-symbol" aria-hidden="true">✦</span><strong data-i18n="flowBarakah">Barakah</strong><small data-i18n="flowBarakahNote">We ask Allah to bless what remains</small></div>
 </div>
