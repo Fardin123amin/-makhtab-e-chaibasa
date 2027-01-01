@@ -428,6 +428,34 @@ body.lang-ur .flow-arrow:after{right:auto;left:0;transform:rotate(225deg)}
 @media(max-width:560px){.sadaqah-flow{padding:20px 12px}.flow-track{grid-template-columns:1fr;gap:8px}.flow-arrow{width:2px;height:24px;margin:auto;background:#d8bd79aa}.flow-arrow:after{right:-3px;top:auto;bottom:0;transform:rotate(135deg)}.flow-arrow:before{top:0;left:-4px;animation:flowSparkVertical 2.4s ease-in-out infinite}.flow-arrow:nth-of-type(4):before{animation-delay:1.2s}@keyframes flowSparkVertical{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 9px);opacity:0}}}
 @media(prefers-reduced-motion:reduce){.flow-arrow:before{animation:none!important;left:45%;opacity:1}}
 
+
+/* More expressive sadaqah-to-barakah motion */
+.sadaqah-flow{isolation:isolate;background:radial-gradient(ellipse at 8% 0%,#d9bd7920,transparent 38%),linear-gradient(135deg,#174b39aa,#071f18 70%);background-size:180% 180%;animation:flowAtmosphere 9s ease-in-out infinite alternate;box-shadow:inset 0 1px 0 #ffffff25,0 10px 28px #0003,0 0 32px #d6b66c12}
+.sadaqah-flow:before,.sadaqah-flow:after{content:"✦";position:absolute;z-index:-1;color:#f0d58a88;font-size:18px;animation:flowTwinkle 3s ease-in-out infinite}
+.sadaqah-flow:before{top:18%;left:7%}.sadaqah-flow:after{right:8%;bottom:17%;animation-delay:1.4s}
+.sadaqah-flow h3{text-shadow:0 0 18px #e9cb8044}
+.flow-track{gap:8px}
+.flow-node{overflow:hidden;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;animation:nodeFloat 3.8s ease-in-out infinite}
+.flow-node:nth-of-type(3){animation-delay:.45s}.flow-node:nth-of-type(5){animation-delay:.9s}
+.flow-node:after{content:"";position:absolute;top:-80%;left:-55%;width:35%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#fff2,transparent);animation:nodeShine 4.8s ease-in-out infinite;pointer-events:none}
+.flow-symbol{position:relative;animation:symbolPulse 2.8s ease-in-out infinite}
+.flow-node:first-child .flow-symbol{animation:coinBounce 1.8s ease-in-out infinite}
+.flow-node:nth-of-type(3) .flow-symbol{animation:heartBeat 1.5s ease-in-out infinite}
+.flow-node:nth-of-type(5) .flow-symbol{animation:barakahBloom 2.5s ease-in-out infinite}
+.flow-arrow{background:linear-gradient(90deg,#d8bd7944,#f5df9b,#d8bd7944);box-shadow:0 0 10px #e7ce8d55}
+.flow-arrow:before{width:8px;height:8px;box-shadow:0 0 0 4px #f1d68b22,0 0 13px 5px #f1d68b;animation:flowSpark 1.9s ease-in-out infinite}
+.flow-arrow:nth-of-type(4):before{animation-delay:.95s}
+.flow-foot{position:relative}
+@keyframes flowAtmosphere{0%{background-position:0% 30%}100%{background-position:100% 70%}}
+@keyframes flowTwinkle{0%,100%{opacity:.15;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+@keyframes nodeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes nodeShine{0%,30%{left:-55%}65%,100%{left:130%}}
+@keyframes coinBounce{0%,100%{transform:translateY(0) rotateY(0)}45%{transform:translateY(-5px) rotateY(180deg)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}24%{transform:scale(1)}36%{transform:scale(1.12)}52%{transform:scale(1)}}
+@keyframes barakahBloom{0%,100%{transform:rotate(0) scale(1);box-shadow:0 4px 0 #061f18,0 7px 12px #0003}50%{transform:rotate(45deg) scale(1.13);box-shadow:0 4px 0 #061f18,0 0 22px 7px #e8ce8c66}}
+@media(max-width:560px){.flow-node{animation:nodeFloat 3.8s ease-in-out infinite}.flow-arrow{height:28px;background:linear-gradient(180deg,#d8bd7944,#f5df9b,#d8bd7944);box-shadow:0 0 10px #e7ce8d55}.flow-arrow:before{animation:flowSparkVertical 1.9s ease-in-out infinite}.flow-arrow:nth-of-type(4):before{animation-delay:.95s}}
+@media(prefers-reduced-motion:reduce){.sadaqah-flow,.sadaqah-flow:before,.sadaqah-flow:after,.flow-node,.flow-node:after,.flow-symbol,.flow-arrow:before{animation:none!important}.flow-node{transform:none!important}}
+
 </style>
 </head>
 <body>
