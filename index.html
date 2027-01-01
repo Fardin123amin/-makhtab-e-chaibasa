@@ -908,6 +908,19 @@ body.night-mode .header-actions .deen-mode-launch{box-shadow:0 4px 0 #74151b,0 7
 }
 @media(max-width:370px){.header-actions .deen-mode-launch{padding:9px 8px;font-size:9px}.nav-brand-group{gap:7px}.brand b{font-size:12px}}
 
+
+/* Compact ornamental menu control */
+.menu-trigger{width:32px;height:32px;flex:0 0 32px;gap:4px;border-radius:50%;border:1px solid #d6b66c;background:radial-gradient(circle at 35% 25%,#326b50,#0b2d22 72%);box-shadow:0 2px 0 #061d17,0 4px 10px #0004,inset 0 1px 2px #ffffff38;position:relative}
+.menu-trigger:after{content:"";position:absolute;inset:3px;border:1px solid #d6b66c55;border-radius:50%;pointer-events:none}
+.menu-trigger span{width:13px;height:1.7px;background:#f0d99e;position:relative;z-index:1;transition:width .2s,transform .2s}
+.menu-trigger span:nth-child(2){width:9px;margin-left:4px}
+.menu-trigger:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 3px 0 #061d17,0 6px 13px #0005,inset 0 1px 2px #ffffff38}
+.nav-brand-group{gap:13px}
+body.night-mode .menu-trigger{width:32px;height:32px;flex-basis:32px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#382022,#090909 72%);border-color:#e34a52;box-shadow:0 2px 0 #000,0 4px 10px #0008,inset 0 1px 2px #ffffff20}
+body.night-mode .menu-trigger:after{border-color:#e0313155}
+body.night-mode .menu-trigger span{background:#ff858b}
+@media(max-width:700px){.menu-trigger{width:30px;height:30px;flex-basis:30px}.menu-trigger span{width:12px}.menu-trigger span:nth-child(2){width:8px}.nav-brand-group{gap:10px}}
+
 </style>
 </head>
 <body>
