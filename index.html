@@ -930,9 +930,53 @@ document.getElementById("zikrTap").addEventListener("click",()=>{zikrCount++;ren
 document.getElementById("zikrReset").addEventListener("click",()=>{zikrCount=0;renderZikr();document.getElementById("zikrMessage").textContent="May Allah accept your remembrance."});
 zikrTargetEl.addEventListener("change",renderZikr);
 function qiblaBearing(lat,lon){const rad=Math.PI/180,phi=21.4225*rad,lambda=39.8262*rad,p=lat*rad,l=lon*rad;const y=Math.sin(lambda-l),x=Math.cos(p)*Math.tan(phi)-Math.sin(p)*Math.cos(lambda-l);return (Math.atan2(y,x)/rad+360)%360}
-function showQibla(lat,lon){const bearing=qiblaBearing(lat,lon);document.getElementById("qiblaBearing").textContent=Math.round(bearing)+"°";document.getElementById("qiblaNeedle").style.transform="rotate("+bearing+"deg)";document.getElementById("qiblaStatus").textContent="The Qibla is "+Math.round(bearing)+"° clockwise from true north."}
+let currentQiblaBearing=null,compassStarted=false,compassListener=null;
+function showQibla(lat,lon){
+ currentQiblaBearing=qiblaBearing(lat,lon);
+ document.getElementById("qiblaBearing").textContent=Math.round(currentQiblaBearing)+"°";
+ document.getElementById("qiblaNeedle").style.transform="rotate("+currentQiblaBearing+"deg)";
+ document.getElementById("qiblaStatus").textContent="Qibla is "+Math.round(currentQiblaBearing)+"° from true north. Turn on compass access to track it as you rotate your phone.";
+}
+function startLiveCompass(){
+ const status=document.getElementById("qiblaStatus");
+ if(compassStarted)return;
+ const addListeners=()=>{
+  compassListener=(event)=>{
+   let heading=null;
+   if(typeof event.webkitCompassHeading==="number"){
+    heading=event.webkitCompassHeading;
+   }else if(event.absolute===true&&typeof event.alpha==="number"){
+    const screenAngle=(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(typeof window.orientation==="number"?window.orientation:0);
+    heading=(360-event.alpha+screenAngle+360)%360;
+   }
+   if(heading===null||!Number.isFinite(heading))return;
+   compassStarted=true;
+   if(currentQiblaBearing!==null){
+    const relative=(currentQiblaBearing-heading+360)%360;
+    document.getElementById("qiblaNeedle").style.transform="rotate("+relative+"deg)";
+    status.textContent="Live compass active. Turn your phone until the arrow points straight up.";
+   }
+  };
+  window.addEventListener("deviceorientationabsolute",compassListener,true);
+  window.addEventListener("deviceorientation",compassListener,true);
+  status.textContent="Compass enabled. Move your phone in a figure-eight if the direction seems inaccurate.";
+ };
+ try{
+  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+   DeviceOrientationEvent.requestPermission().then(permission=>{
+    if(permission==="granted")addListeners();
+    else status.textContent="Compass permission was not granted. Allow Motion & Orientation access in your browser settings.";
+   }).catch(()=>{status.textContent="Could not enable the compass. Check browser motion permissions.";});
+  }else if(typeof DeviceOrientationEvent!=="undefined"){
+   addListeners();
+  }else{
+   status.textContent="This browser or device does not provide a live compass sensor. Use the bearing shown above.";
+  }
+ }catch(e){status.textContent="Compass is unavailable in this browser. Use the bearing shown above."}
+}
 function showPrayerTimes(data){const names=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"],keys=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];document.getElementById("prayerTimes").innerHTML=keys.map((key,i)=>'<div class="prayer-time"><span>'+names[i]+'</span><strong>'+data[key].replace(/\s*\([^)]*\)/,"")+'</strong></div>').join("")}
 document.getElementById("locateMe").addEventListener("click",()=>{
+ startLiveCompass();
  const status=document.getElementById("prayerStatus"),button=document.getElementById("locateMe");
  if(!navigator.geolocation){status.textContent="Location is not supported by this browser.";return}
  button.disabled=true;button.textContent="Locating…";status.textContent="Waiting for location permission…";
