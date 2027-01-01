@@ -188,8 +188,19 @@ body.lang-ur .join-step,body.lang-ur .join-reassurance{direction:rtl;text-align:
 
 
 /* Qur'an and Sunnah inspiration */
-.inspiration-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:27px auto 12px;max-width:900px;text-align:center}
-.inspiration-card{padding:22px 20px;border:1px solid #d9c58d;border-radius:10px 10px 20px 10px;background:linear-gradient(145deg,#fff8e8,#f0e4c8);color:#254331;box-shadow:0 4px 0 #a88c55,0 12px 24px #0002,inset 0 1px 0 #fff}
+/* Open-book Qur'an and Sunnah feature */
+.inspiration-grid.inspiration-book{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:30px auto 16px;max-width:940px;padding:18px 20px 22px;border:1px solid #b99a5b;border-radius:12px 18px 15px 12px;background:linear-gradient(90deg,#8b6a35 0,#d6bd80 2%,#f4e7c4 5%,#ead8ad 49.5%,#9c7b45 50%,#f2e3bd 51%,#fff4d9 96%,#b18b4d 100%);box-shadow:0 8px 0 #76572d,0 18px 34px #0003,inset 0 1px 0 #fff9;overflow:hidden}
+.inspiration-grid.inspiration-book:before{content:"";position:absolute;z-index:2;top:10px;bottom:12px;left:50%;width:16px;transform:translateX(-50%);background:linear-gradient(90deg,#76572d55,#fff4d488 38%,#76572d55 100%);border-radius:50%;pointer-events:none}
+.inspiration-book .inspiration-card{position:relative;padding:24px 28px 22px;border:0;border-radius:0;background:linear-gradient(100deg,#fff9e9,#f6ebd0);color:#254331;box-shadow:inset 0 0 22px #9b79301a;min-width:0}
+.inspiration-book .inspiration-card:first-child{border-radius:7px 0 0 7px;box-shadow:inset -12px 0 18px -18px #59401d}
+.inspiration-book .inspiration-card:last-child{border-radius:0 7px 7px 0;box-shadow:inset 12px 0 18px -18px #59401d}
+.inspiration-book .inspiration-label{font-weight:bold;letter-spacing:1px}
+.inspiration-book .inspiration-ar{font-size:clamp(19px,2.25vw,25px);line-height:2.15}
+.inspiration-book .inspiration-translation{font-size:13px}
+.inspiration-book .inspiration-source{padding-top:9px;border-top:1px solid #cbb783}
+body.lang-ur .inspiration-card{direction:rtl}
+@media(max-width:700px){.inspiration-grid.inspiration-book{grid-template-columns:1fr;padding:12px 13px 16px;background:linear-gradient(90deg,#a17e43,#f2e2bb 5%,#fff1d1 95%,#a17e43);gap:0}.inspiration-grid.inspiration-book:before{top:50%;bottom:auto;left:10px;right:10px;width:auto;height:12px;transform:translateY(-50%);background:linear-gradient(180deg,#76572d55,#fff4d488 38%,#76572d55 100%)}.inspiration-book .inspiration-card{padding:22px 16px}.inspiration-book .inspiration-card:first-child{border-radius:7px 7px 0 0}.inspiration-book .inspiration-card:last-child{border-radius:0 0 7px 7px}}
+
 .inspiration-label{color:#866a32;font:11px/1.5 Arial;letter-spacing:1.2px;text-transform:uppercase}
 .inspiration-ar{margin:15px 0;color:#183c2b;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(20px,2.5vw,27px);line-height:2}
 .inspiration-translation{margin:0;color:#344c3c;font:13px/1.8 Arial}
@@ -520,7 +531,7 @@ body.night-mode .insha-allah{color:#ff5965;text-shadow:0 2px 12px #ff596535}
 
 
 <section class="support" id="support"><div class="wrap"><div class="support-panel"><div class="eyebrow" data-i18n="contribution">Makhtab Contribution Community</div><h2 data-i18n="supportTitle">Become part of a child's journey of learning Deen.</h2><p class="support-lead" data-i18n="supportText">Join hands with the people helping sustain free Islamic education for children at Makhtab-e-Chaibasa. Become a regular community contributor according to your means.</p>
-<div class="inspiration-grid">
+<div class="inspiration-grid inspiration-book">
 <article class="inspiration-card"><div class="inspiration-label" data-i18n="ayahLabel">A reminder from the Qur’an</div><div class="inspiration-ar" lang="ar" dir="rtl">مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنۢبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنۢبُلَةٍ مِّائَةُ حَبَّةٍ ۗ وَاللَّهُ يُضَاعِفُ لِمَن يَشَاءُ</div><p class="inspiration-translation" data-i18n="ayahMeaning">The example of those who spend their wealth in the way of Allah is like a seed that grows seven ears, each bearing a hundred grains. And Allah multiplies for whom He wills.</p><div class="inspiration-source" data-i18n="ayahSource">Surah Al-Baqarah · 2:261</div></article>
 <article class="inspiration-card"><div class="inspiration-label" data-i18n="hadithLabel">A reminder from the Sunnah</div><div class="inspiration-ar" lang="ar" dir="rtl">إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ</div><p class="inspiration-translation" data-i18n="hadithMeaning">When a person dies, their deeds come to an end except for three: ongoing charity, beneficial knowledge, or a righteous child who prays for them.</p><div class="inspiration-source" data-i18n="hadithSource">Sahih Muslim · 1631</div></article>
 </div>
