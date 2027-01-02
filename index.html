@@ -1164,7 +1164,7 @@ function setDeenMode(active,animate=true){
    requestAnimationFrame(()=>requestAnimationFrame(()=>deenMode.classList.remove("deen-entering")));
    window.scrollTo(0,0);
    deenTransitionTimer=setTimeout(()=>deenCurtain.classList.remove("active"),180);
-  },3000);
+  },1500);
  }else{
   deenMode.classList.add("deen-leaving");
   deenTransitionTimer=setTimeout(()=>{
