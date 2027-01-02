@@ -10,6 +10,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Harmattan:wght@400;500;600;700&family=Lateef:wght@400;700&family=Markazi+Text:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap');
 @font-face{font-family:"DigitalKhatt IndoPak";src:url("https://fonts.quran.ws/assets/fonts/digital-khatt-indopak.otf") format("opentype");font-display:swap;font-weight:400 700}
 @font-face{font-family:"IndoPak Nastaleeq";src:url("https://verses.quran.foundation/fonts/quran/hafs/nastaleeq/indopak/indopak-nastaleeq-waqf-lazim-v4.2.1.woff2") format("woff2");font-display:swap;font-weight:400}
+@font-face{font-family:"Al Qalam Quran Majeed";src:url("https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/fonts/al-qalam-quran-majeed.woff2") format("woff2");font-display:swap;font-weight:400}
 [lang="ar"],[dir="rtl"],.bism,.inspiration-ar,.insha-allah{
   font-family:var(--arabic-font-family,"Noto Naskh Arabic"),serif!important;
   font-optical-sizing:auto;
@@ -1756,6 +1757,7 @@ document.getElementById("locateMe").addEventListener("click",()=>{
  const settingsOpen=document.getElementById("settingsOpen");
  settingsOpen?.addEventListener("click",()=>{
   detailContent.innerHTML='<div class="settings-panel"><div class="eyebrow">PREFERENCES</div><h2 id="detailTitle">Settings</h2><p>Choose how Makhtab-e-Chaibasa looks and which language you prefer.</p><div class="settings-group"><h3>Appearance</h3><button type="button" class="settings-theme-action"><span class="settings-theme-icon">☾</span><span class="settings-theme-label">Night mode</span><span class="settings-switch"></span></button></div><div class="settings-group"><h3>Language</h3><div class="settings-languages"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="ur">اردو</button></div></div><div class="settings-group"><h3>Arabic writing style</h3><p style="font:12px/1.6 Arial;color:var(--muted)">Choose a style for Arabic writing throughout the website. The Indo-Pak Quran option is designed to resemble the script commonly seen in Indian and Pakistani printed Qurans.</p><div class="settings-typography-control"><label for="arabicFontChoice">Choose Arabic font</label><select id="arabicFontChoice">
+<option value="Al Qalam Quran Majeed">Al Qalam Quran Majeed — traditional Indo-Pak Quran print style (photo match)</option>
 <option value="DigitalKhatt IndoPak">Indo-Pak Quran — closest to Indian/Pakistani printed Quran</option>
 <option value="IndoPak Nastaleeq">Indo-Pak Nastaleeq — South Asian Quran style</option>
 <option value="Noto Naskh Arabic">Noto Naskh Arabic — traditional Naskh</option>
