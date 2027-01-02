@@ -1013,6 +1013,42 @@ body.night-mode .header-language-wrap:after{color:#ff7777}
 @keyframes deenCurtainRight{0%{transform:translateX(0)}100%{transform:translateX(102%)}}
 @keyframes deenStageFade{to{opacity:0;transform:scale(.94)}}
 @media(prefers-reduced-motion:reduce){.deen-transition-curtain.opening .curtain-left,.deen-transition-curtain.opening .curtain-right{animation-duration:.01ms!important}}
+
+/* Rich theatrical velvet curtain treatment */
+.deen-curtain-panel{
+ width:51.5%;
+ background:
+  repeating-linear-gradient(90deg,rgba(1,17,11,.55) 0,rgba(1,17,11,.18) 7px,rgba(215,185,112,.16) 17px,rgba(255,235,180,.22) 24px,rgba(5,29,19,.28) 34px,rgba(1,17,11,.52) 43px),
+  linear-gradient(90deg,#06180f 0%,#174b32 17%,#0b2b1d 31%,#23603f 48%,#0a291b 65%,#1c5035 82%,#06180f 100%);
+ box-shadow:inset -18px 0 30px #0008,inset 12px 0 22px #d6b66c18,0 0 22px #0008;
+}
+.curtain-right{
+ background:
+  repeating-linear-gradient(90deg,rgba(1,17,11,.52) 0,rgba(1,17,11,.18) 7px,rgba(215,185,112,.16) 17px,rgba(255,235,180,.22) 24px,rgba(5,29,19,.28) 34px,rgba(1,17,11,.52) 43px),
+  linear-gradient(90deg,#06180f 0%,#1c5035 18%,#0a291b 35%,#23603f 52%,#0b2b1d 69%,#174b32 84%,#06180f 100%);
+ box-shadow:inset 18px 0 30px #0008,inset -12px 0 22px #d6b66c18,0 0 22px #0008;
+}
+.deen-curtain-panel:before{
+ opacity:.22;
+ background:repeating-linear-gradient(90deg,transparent 0 38px,#e8d19a30 39px,#fff1c04a 43px,#06180f55 48px,#06180f55 55px,transparent 63px);
+}
+.deen-curtain-panel:after{width:7px;box-shadow:0 0 16px #f4d99499,0 0 34px #d6ad5c55}
+.deen-curtain-valance{
+ position:absolute;z-index:2;left:-2%;right:-2%;top:-2px;height:clamp(58px,11vh,112px);
+ background:
+  radial-gradient(ellipse at 12% 100%,#0a2418 0 48%,transparent 50%) 0 0/25% 100% repeat-x,
+  linear-gradient(180deg,#06170f 0%,#17452f 42%,#0a281b 82%,#c7a45e 84%,#f0d99a 87%,#79582a 90%,transparent 92%);
+ filter:drop-shadow(0 7px 8px #0009);
+}
+.deen-curtain-valance:after{
+ content:"";position:absolute;left:0;right:0;top:0;height:8px;
+ background:linear-gradient(180deg,#f1d99c,#98713a,#e6c77e);
+ box-shadow:0 3px 10px #0008;
+}
+.deen-transition-curtain.opening .deen-curtain-valance{animation:deenValanceLift .8s ease forwards}
+@keyframes deenValanceLift{to{opacity:0;transform:translateY(-35px)}}
+@media(prefers-reduced-motion:reduce){.deen-transition-curtain.opening .deen-curtain-valance{animation-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -1165,7 +1201,7 @@ document.querySelectorAll(".teacher-toggle").forEach(button=>button.addEventList
 
 /* Deen Companion interactions */
 const deenMode=document.getElementById("deenMode");
-const deenCurtain=document.createElement("div");deenCurtain.className="deen-transition-curtain";deenCurtain.innerHTML='<div class="deen-curtain-panel curtain-left"></div><div class="deen-curtain-panel curtain-right"></div><div class="deen-transition-orbit orbit-one"></div><div class="deen-transition-orbit orbit-two"></div><div class="deen-transition-mark" aria-hidden="true">۞</div><div class="deen-transition-caption">Learn · Remember · Pray</div><div class="deen-transition-subcaption">Preparing your peaceful space…</div><div class="deen-transition-progress"><span></span></div>';document.body.appendChild(deenCurtain);
+const deenCurtain=document.createElement("div");deenCurtain.className="deen-transition-curtain";deenCurtain.innerHTML='<div class="deen-curtain-valance"></div><div class="deen-curtain-panel curtain-left"></div><div class="deen-curtain-panel curtain-right"></div><div class="deen-transition-orbit orbit-one"></div><div class="deen-transition-orbit orbit-two"></div><div class="deen-transition-mark" aria-hidden="true">۞</div><div class="deen-transition-caption">Learn · Remember · Pray</div><div class="deen-transition-subcaption">Preparing your peaceful space…</div><div class="deen-transition-progress"><span></span></div>';document.body.appendChild(deenCurtain);
 let deenTransitionTimer=0;
 function setDeenMode(active,animate=true){
  clearTimeout(deenTransitionTimer);
