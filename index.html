@@ -970,6 +970,31 @@ body.night-mode .header-language{background:linear-gradient(145deg,#292020,#0808
 body.night-mode .header-language-wrap:after{color:#ff7777}
 @media(max-width:700px){.header-actions{gap:8px!important}.header-language{min-width:48px;padding:7px 19px 7px 7px;font-size:10px}.header-language-wrap:after{right:6px;font-size:10px}}
 @media(max-width:390px){.header-actions{gap:5px!important}.header-language{min-width:44px;padding-left:6px;padding-right:17px}.header-theme-toggle{width:30px;height:30px;flex-basis:30px}.header-actions .deen-mode-launch{padding:8px 7px;font-size:9px}}
+
+/* Three-second immersive Deen Companion entrance */
+.deen-transition-curtain{overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#315c45 0,#17432f 34%,#0b2c23 67%,#06170f 100%)}
+.deen-transition-curtain:before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,#d8b96e08 0deg 7deg,transparent 7deg 15deg);animation:deenBackdropTurn 24s linear infinite;mask-image:radial-gradient(circle,#000 0 35%,transparent 68%)}
+.deen-transition-mark{position:relative;z-index:2;width:94px;height:94px;font-size:46px;animation:deenMarkReveal 1.15s cubic-bezier(.2,.8,.2,1) both,deenMarkFloat 2.6s ease-in-out 1.15s infinite}
+.deen-transition-mark:before{content:"";position:absolute;inset:-15px;border:1px solid #e7ca8377;border-radius:50%;box-shadow:0 0 25px #d8b96e25;animation:deenOrbit 3s linear infinite}
+.deen-transition-mark:after{width:130px;height:130px;border-width:1px;animation:deenHalo 2s ease-out infinite}
+.deen-transition-orbit{position:absolute;left:50%;top:42%;width:190px;height:190px;margin:-95px;border:1px solid #d8b96e35;border-radius:50%;pointer-events:none}
+.deen-transition-orbit:before,.deen-transition-orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#f3d995;box-shadow:0 0 14px #f3d995}
+.orbit-one{transform:rotate(20deg) scaleY(.52);animation:deenOrbit 3s linear infinite}
+.orbit-one:before{left:8%;top:50%}.orbit-one:after{right:8%;top:50%;width:4px;height:4px}
+.orbit-two{width:240px;height:240px;margin:-120px;border-color:#d8b96e22;transform:rotate(-28deg) scaleY(.38);animation:deenOrbitReverse 4.2s linear infinite}
+.orbit-two:before{left:50%;top:0}.orbit-two:after{right:15%;bottom:12%;width:5px;height:5px}
+.deen-transition-caption{top:calc(42% + 105px);z-index:2;animation:deenCaptionIn .8s .25s both}
+.deen-transition-subcaption{position:absolute;top:calc(42% + 130px);font:11px Arial,sans-serif;letter-spacing:.04em;color:#d7c9a8;opacity:0;animation:deenCaptionIn .7s .65s forwards}
+.deen-transition-progress{position:absolute;top:calc(42% + 158px);width:145px;height:2px;background:#d8b96e30;border-radius:4px;overflow:hidden}
+.deen-transition-progress span{display:block;width:38%;height:100%;background:linear-gradient(90deg,transparent,#f1d99c,transparent);animation:deenProgress 1.2s ease-in-out infinite}
+@keyframes deenBackdropTurn{to{transform:rotate(360deg)}}
+@keyframes deenOrbit{to{transform:rotate(380deg) scaleY(.52)}}
+@keyframes deenOrbitReverse{to{transform:rotate(-388deg) scaleY(.38)}}
+@keyframes deenMarkFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}
+@keyframes deenCaptionIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes deenProgress{0%{transform:translateX(-150%)}100%{transform:translateX(390%)}}
+@media(max-width:600px){.deen-transition-orbit{width:155px;height:155px;margin:-77px}.orbit-two{width:195px;height:195px;margin:-97px}.deen-transition-caption{font-size:9px;top:calc(42% + 100px)}}
+@media(prefers-reduced-motion:reduce){.deen-transition-curtain:before,.deen-transition-mark,.deen-transition-mark:before,.deen-transition-mark:after,.deen-transition-orbit,.deen-transition-subcaption,.deen-transition-caption,.deen-transition-progress span{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1122,7 +1147,7 @@ document.querySelectorAll(".teacher-toggle").forEach(button=>button.addEventList
 
 /* Deen Companion interactions */
 const deenMode=document.getElementById("deenMode");
-const deenCurtain=document.createElement("div");deenCurtain.className="deen-transition-curtain";deenCurtain.innerHTML='<div class="deen-transition-mark" aria-hidden="true">۞</div><div class="deen-transition-caption">Learn · Remember · Pray</div>';document.body.appendChild(deenCurtain);
+const deenCurtain=document.createElement("div");deenCurtain.className="deen-transition-curtain";deenCurtain.innerHTML='<div class="deen-transition-orbit orbit-one"></div><div class="deen-transition-orbit orbit-two"></div><div class="deen-transition-mark" aria-hidden="true">۞</div><div class="deen-transition-caption">Learn · Remember · Pray</div><div class="deen-transition-subcaption">Preparing your peaceful space…</div><div class="deen-transition-progress"><span></span></div>';document.body.appendChild(deenCurtain);
 let deenTransitionTimer=0;
 function setDeenMode(active,animate=true){
  clearTimeout(deenTransitionTimer);
@@ -1139,7 +1164,7 @@ function setDeenMode(active,animate=true){
    requestAnimationFrame(()=>requestAnimationFrame(()=>deenMode.classList.remove("deen-entering")));
    window.scrollTo(0,0);
    deenTransitionTimer=setTimeout(()=>deenCurtain.classList.remove("active"),180);
-  },360);
+  },3000);
  }else{
   deenMode.classList.add("deen-leaving");
   deenTransitionTimer=setTimeout(()=>{
