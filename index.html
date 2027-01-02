@@ -1800,4 +1800,43 @@ document.getElementById("locateMe").addEventListener("click",()=>{
 })();
 
 </script>
+
+<script>
+/* Emergency navigation recovery handlers */
+(function(){
+ const menu=document.getElementById("menuTrigger");
+ const sidebar=document.getElementById("siteSidebar");
+ const backdrop=document.getElementById("sidebarBackdrop");
+ const close=document.getElementById("sidebarClose");
+ const deenButton=document.getElementById("deenModeLaunch");
+ const deenMode=document.getElementById("deenMode");
+ function setMenu(open){
+  document.body.classList.toggle("sidebar-open",open);
+  if(menu){menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close menu":"Open menu");}
+  if(sidebar)sidebar.setAttribute("aria-hidden",String(!open));
+ }
+ function setDeen(open){
+  if(!deenMode)return;
+  document.body.classList.toggle("deen-mode-active",open);
+  deenMode.hidden=!open;
+  if(open){setMenu(false);window.scrollTo(0,0);}
+  else window.scrollTo(0,0);
+  if(open){if(location.hash!=="#deen-companion")history.replaceState({deenMode:true},"","#deen-companion");}
+  else if(location.hash==="#deen-companion")history.replaceState({deenMode:false},"",location.pathname+location.search);
+ }
+ document.addEventListener("click",function(event){
+  const target=event.target;
+  if(!target||!target.closest)return;
+  if(target.closest("#menuTrigger")){event.preventDefault();event.stopImmediatePropagation();setMenu(!document.body.classList.contains("sidebar-open"));return;}
+  if(target.closest("#sidebarClose")||target.closest("#sidebarBackdrop")){event.preventDefault();event.stopImmediatePropagation();setMenu(false);return;}
+  if(target.closest("#deenModeLaunch")){event.preventDefault();event.stopImmediatePropagation();setDeen(true);return;}
+  if(target.closest("#deenBack")){event.preventDefault();event.stopImmediatePropagation();setDeen(false);return;}
+  if(target.closest("#siteSidebar a"))setMenu(false);
+ },true);
+ document.addEventListener("keydown",function(event){if(event.key==="Escape"){setMenu(false);if(document.body.classList.contains("deen-mode-active"))setDeen(false);}});
+ if(menu&&sidebar){menu.setAttribute("aria-expanded","false");sidebar.setAttribute("aria-hidden","true");}
+ if(deenMode&&location.hash==="#deen-companion")setDeen(true);
+})();
+</script>
+
 </body></html>
