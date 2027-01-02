@@ -1523,14 +1523,14 @@ ur:{purposeEyebrow:"اس کوشش کا مقصد",purposeTitle:"ہمارا مشن
 const urduStaticText={
 "← Back to Makhtab":"← مکتب واپس جائیں","Deen Companion":"دینی ساتھی","Learn · Remember · Pray":"سیکھیں · یاد رکھیں · نماز پڑھیں","A little daily worship":"روزانہ کی چند عبادات","Your Deen Companion":"آپ کا دینی ساتھی","A simple space to read duas, remember Allah, check salah times and find the Qibla.":"دعائیں پڑھنے، اللہ کو یاد کرنے، نماز کے اوقات جاننے اور قبلہ معلوم کرنے کے لیے ایک آسان جگہ۔","Daily Duas":"روزانہ کی دعائیں","Read and learn everyday supplications":"روزمرہ کی دعائیں پڑھیں اور سیکھیں","Namaz Timings":"نماز کے اوقات","Check prayer times for your location":"اپنے مقام کے نماز کے اوقات دیکھیں","Qibla Direction":"قبلے کی سمت","Find the direction towards the Kaaba":"خانہ کعبہ کی سمت معلوم کریں","Zikr Counter":"ذکر کاؤنٹر","Keep count of your daily remembrance":"روزانہ کے اذکار کی گنتی رکھیں","Explore":"دیکھیں","01 · DAILY REMEMBRANCE":"۰۱ · روزانہ کے اذکار","Learn Duas":"دعائیں سیکھیں","Read, reflect and learn these everyday supplications.":"ان روزمرہ دعاؤں کو پڑھیں، سمجھیں اور سیکھیں۔","Read dua ＋":"دعا پڑھیں ＋","Morning & evening":"صبح و شام","Morning protection":"صبح کی حفاظت","Before eating":"کھانے سے پہلے","After eating":"کھانے کے بعد","Before sleeping":"سونے سے پہلے","Upon waking":"بیدار ہونے پر","Entering the home":"گھر میں داخل ہوتے وقت","Leaving the home":"گھر سے نکلتے وقت","Entering the mosque":"مسجد میں داخل ہوتے وقت","Leaving the mosque":"مسجد سے نکلتے وقت","Entering the toilet":"بیت الخلا میں داخل ہوتے وقت","Leaving the toilet":"بیت الخلا سے نکلتے وقت","Seeking knowledge":"علم میں اضافے کی دعا","Dua for parents":"والدین کے لیے دعا","Good in this world and Hereafter":"دنیا و آخرت کی بھلائی","Steadfastness of the heart":"دل کی ثابت قدمی","Ease in affairs":"کاموں میں آسانی","Beneficial knowledge":"نفع بخش علم","Protection from anxiety":"فکر و پریشانی سے حفاظت","Forgiveness and repentance":"مغفرت اور توبہ","When sneezing":"چھینک آنے پر","All features":"تمام سہولیات","ZIKR COUNTER":"ذکر کاؤنٹر","Choose a target":"ہدف منتخب کریں","Reset":"دوبارہ شروع کریں","Namaz timings":"نماز کے اوقات","Prayer times":"نماز کے اوقات","QIBLA BEARING":"قبلے کا زاویہ","Use your location to find the Qibla direction.":"قبلے کی سمت معلوم کرنے کے لیے اپنا مقام استعمال کریں۔","Locate me":"میرا مقام معلوم کریں","Refresh location":"مقام دوبارہ معلوم کریں","Try again":"دوبارہ کوشش کریں","The arrow points towards the Kaaba relative to true north. Keep your phone flat and use the direction shown.":"یہ تیر شمال کی سمت کے لحاظ سے خانہ کعبہ کی طرف اشارہ کرتا ہے۔ فون کو سیدھا رکھیں اور دکھائی گئی سمت استعمال کریں۔","A learning aid for everyday use. Please verify duas and worship practices with a trusted scholar or authentic reference.":"یہ روزمرہ استعمال کے لیے ایک تعلیمی سہولت ہے۔ دعاؤں اور عبادات کے طریقوں کی تصدیق کسی مستند عالم یا معتبر حوالے سے کریں۔","All features":"تمام سہولیات","Settings":"ترتیبات","Appearance":"ظاہری شکل","Night mode":"رات کا موڈ","Day mode":"دن کا موڈ","Language":"زبان","Arabic writing style":"عربی خط کا انداز","Choose Arabic font":"عربی فونٹ منتخب کریں","Arabic text size in Duas":"دعاؤں میں عربی عبارت کا سائز","Dua Arabic font size":"دعاؤں کی عربی عبارت کا سائز","Small":"چھوٹا","Large":"بڑا","Close menu":"مینو بند کریں","Open menu":"مینو کھولیں","About":"تعارف","Learning":"تعلیم","Community":"کمیونٹی","Contribute":"تعاون","Contact":"رابطہ","Students":"طلبہ","Regular contributors":"باقاعدہ معاونین","Teachers":"اساتذہ","Class schedule":"کلاسوں کے اوقات","Qur’an":"قرآن","Dua":"دعا","Translation":"ترجمہ","Contact us":"ہم سے رابطہ کریں","Learn more":"مزید جانیں","May Allah accept your remembrance.":"اللہ آپ کے ذکر کو قبول فرمائے۔","Alhamdulillah — target reached. May Allah accept it.":"الحمدللہ — ہدف مکمل ہوگیا۔ اللہ اسے قبول فرمائے۔"
 };
+const urduOriginalTextNodes=new WeakMap();
 function translateStaticUrdu(lang){
  document.querySelectorAll("body *").forEach(el=>{
-  if(el.children.length===0 && el.closest("script,style"))return;
   for(const node of el.childNodes){
    if(node.nodeType!==Node.TEXT_NODE)continue;
    if(node.parentElement?.closest("[data-i18n],script,style"))continue;
-   if(node.dataset.urduOriginal===undefined)node.dataset.urduOriginal=node.nodeValue;
-   const original=node.dataset.urduOriginal;
+   if(!urduOriginalTextNodes.has(node))urduOriginalTextNodes.set(node,node.nodeValue);
+   const original=urduOriginalTextNodes.get(node);
    const key=original.trim();
    if(lang==="ur"&&urduStaticText[key])node.nodeValue=original.replace(key,urduStaticText[key]);
    else node.nodeValue=original;
@@ -1545,7 +1545,6 @@ function setLanguage(lang){
  document.documentElement.dir=lang==="ur"?"rtl":"ltr";
  document.body.classList.toggle("lang-hi",lang==="hi");document.body.classList.toggle("lang-ur",lang==="ur");
  translateStaticUrdu(lang);
- document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
  document.querySelectorAll("#headerLanguageSelect").forEach(select=>select.value=lang);
  document.querySelectorAll("[data-lang]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.lang===lang)));
  try{localStorage.setItem("makhtab-language",lang)}catch(e){}
@@ -1575,7 +1574,7 @@ function toggleSiteTheme(){
  applyTheme(night);
  try{localStorage.setItem("makhtab-theme",night?"night":"day")}catch(e){}
 }
-themeToggle.addEventListener("click",toggleSiteTheme);
+themeToggle?.addEventListener("click",toggleSiteTheme);
 headerThemeToggle?.addEventListener("click",toggleSiteTheme);
 
 
