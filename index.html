@@ -1166,6 +1166,60 @@ body.night-mode .jama-copy h2{color:#f2d6b0}body.night-mode .jama-copy p{color:#
 @media(prefers-reduced-motion:reduce){
  .hero:before,.hero:after{transition:none}
 }
+
+/* Ornate layered Islamic entrance, inspired by the user's architectural reference */
+.hero:before,
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ border:0;
+ border-radius:0;
+ background-repeat:no-repeat;
+ background-position:center top;
+ background-size:100% 100%;
+ clip-path:none;
+ pointer-events:none;
+}
+.hero:before{
+ z-index:1;
+ opacity:.9;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 650' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23f0d69a'/%3E%3Cstop offset='.48' stop-color='%23a77a3e'/%3E%3Cstop offset='1' stop-color='%23e7c987'/%3E%3C/linearGradient%3E%3CradialGradient id='glow'%3E%3Cstop stop-color='%23f6d99a' stop-opacity='.22'/%3E%3Cstop offset='1' stop-color='%23f6d99a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M16 650V14H1184V650' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M42 650V40H1158V650' fill='none' stroke='%23d8bd7b' stroke-opacity='.48' stroke-width='1.2'/%3E%3Cpath d='M115 650V420C115 300 205 210 330 185C400 170 465 120 520 58Q600 -8 680 58C735 120 800 170 870 185C995 210 1085 300 1085 420V650' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M142 650V422C142 316 224 232 340 210C420 195 486 145 540 86Q600 32 660 86C714 145 780 195 860 210C976 232 1058 316 1058 422V650' fill='none' stroke='%23f2dba8' stroke-opacity='.7' stroke-width='1.8'/%3E%3Cpath d='M220 650V435C220 340 290 270 390 248C470 230 525 185 560 135Q600 88 640 135C675 185 730 230 810 248C910 270 980 340 980 435V650' fill='none' stroke='%23c9a45d' stroke-width='3'/%3E%3Cellipse cx='600' cy='360' rx='360' ry='250' fill='url(%23glow)'/%3E%3C/svg%3E");
+}
+.hero:after{
+ z-index:1;
+ opacity:.52;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 650' preserveAspectRatio='none'%3E%3Cpath d='M28 650V26H1172V650M55 650V54H1145V650' fill='none' stroke='%23ead4a1' stroke-opacity='.45' stroke-width='1'/%3E%3Cpath d='M175 650V425C175 325 250 250 355 228C435 210 495 164 545 108Q600 58 655 108C705 164 765 210 845 228C950 250 1025 325 1025 425V650' fill='none' stroke='%23f0d49a' stroke-opacity='.7' stroke-width='1.3'/%3E%3Cpath d='M260 650V445C260 365 320 305 410 282C485 262 535 220 565 180Q600 140 635 180C665 220 715 262 790 282C880 305 940 365 940 445V650' fill='none' stroke='%23b98c4e' stroke-opacity='.72' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+.hero .arch{
+ z-index:3;
+ width:min(620px,90vw);
+ padding:34px 12px 16px;
+ margin:0 auto 26px;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
+ transform:none;
+}
+.hero .arch:after{display:none}
+.hero .bism{
+ display:inline-block;
+ border:0;
+ padding:8px 4px;
+ background:transparent;
+ box-shadow:none;
+ text-shadow:0 2px 16px #03170fbb,0 0 26px #d8bd7b33;
+}
+.hero>*:not(.hero-masjid-bg){position:relative;z-index:2}
+@media(max-width:700px){
+ .hero:before,.hero:after{inset:0;width:100%;height:100%;background-size:100% 100%}
+ .hero:before{opacity:.78}
+ .hero:after{opacity:.4}
+ .hero .arch{width:94vw;padding:28px 8px 12px;margin-bottom:22px}
+}
 </style>
 </head>
 <body>
