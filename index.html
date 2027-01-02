@@ -1342,13 +1342,21 @@ body.night-mode .dua-item[open] summary{background:#29191a}
 .settings-font-preview{padding:14px 10px;border:1px solid #c9a45d55;border-radius:9px;text-align:center;background:#fffaf0;color:#183d30;font-size:25px;line-height:1.8}
 body.night-mode .settings-typography-control select,body.night-mode .settings-font-preview{background:#171313;color:#f0eaea;border-color:#8e282e}
 body.night-mode .settings-font-preview{color:#ffe0df}
+@media(max-width:700px){
+ .header-actions > #deenModeLaunch{display:none!important}
+ .hero-deen-launch{display:inline-flex!important;align-items:center;justify-content:center;gap:10px;margin:20px auto 0;padding:14px 22px;min-width:min(290px,90%);border-radius:9px;font-size:14px;letter-spacing:.02em;background:linear-gradient(145deg,#f6e8c5,#d9b96f);box-shadow:0 5px 0 #896a38,0 12px 25px #041b1745,inset 0 1px 0 #fff8;transition:transform .2s ease,box-shadow .2s ease}
+ .hero-deen-launch:active{transform:translateY(2px);box-shadow:0 2px 0 #896a38,0 6px 14px #041b1740}
+ .hero-deen-arrow{font-size:17px;margin-left:4px}
+ body.night-mode .hero-deen-launch{background:linear-gradient(145deg,#4b1c20,#251113);color:#ffe5df;border-color:#d93640;box-shadow:0 5px 0 #74151b,0 12px 25px #0008,inset 0 1px 0 #ffffff20}
+}
+@media(min-width:701px){.hero-deen-launch{display:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><div class="nav-brand-group"><button type="button" class="menu-trigger" id="menuTrigger" aria-label="Open menu" aria-expanded="false" aria-controls="siteSidebar"><span></span><span></span><span></span></button><a class="brand" href="#"><span class="seal">۞</span><span><b>Makhtab-e-Chaibasa</b><small>Jama Masjid · Chaibasa</small></span></a></div><div class="header-actions"><span class="header-motto">LEARN <i>✦</i> PRACTISE <i>✦</i> GROW</span><label class="header-language-wrap"><select id="headerLanguageSelect" class="header-language" aria-label="Choose language"><option value="en">EN</option><option value="hi">हिं</option><option value="ur">اردو</option></select></label><button type="button" class="header-theme-toggle" id="headerThemeToggle" aria-label="Switch to night mode" aria-pressed="false"><span aria-hidden="true">☾</span></button><button type="button" class="deen-mode-launch" id="deenModeLaunch">☪ <span>Deen Companion</span></button></div></div></header><div class="sidebar-backdrop" id="sidebarBackdrop"></div><aside class="site-sidebar" id="siteSidebar" aria-hidden="true"><div class="sidebar-head"><div><span class="sidebar-kicker">MAKHTAB-E-CHAIBASA</span><strong>Explore</strong></div><button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button></div><nav class="sidebar-links" aria-label="Main navigation"><a href="#about" data-i18n="navAbout">About</a><a href="#learning" data-i18n="navLearning">Learning</a><a href="#community" data-i18n="navCommunity">Community</a><a href="#support" data-i18n="navSupport">Contribute</a><a href="#contact" data-i18n="navContact">Contact</a></nav><button type="button" class="sidebar-settings" id="settingsOpen"><span aria-hidden="true">⚙</span> Settings <span class="settings-arrow">›</span></button><div class="sidebar-tools"><button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false"><span aria-hidden="true">☾</span> <span data-i18n="nightMode">Night mode</span></button><div class="languages" aria-label="Choose language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false">हिं</button><button type="button" data-lang="ur" aria-pressed="false">اردو</button></div></div></aside>
 <main>
 <section class="hero">
-<div class="hero-masjid-bg" aria-hidden="true"><img src="./jama-masjid-chaibasa.png" alt="" loading="eager" fetchpriority="high"></div><div class="arch"><div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div><div class="eyebrow">A place to learn, grow and belong</div><h1 data-i18n="heroTitle">Learning Deen.<br>Living with Purpose.</h1><p data-i18n="heroText">Free Islamic education for children in Chaibasa — nurturing faith, knowledge and beautiful character for life.</p><a class="btn" href="#learning" data-i18n="explore">Explore our learning</a><a class="btn ghost" href="#support" data-i18n="supportCta">Support the makhtab</a></section>
+<div class="hero-masjid-bg" aria-hidden="true"><img src="./jama-masjid-chaibasa.png" alt="" loading="eager" fetchpriority="high"></div><div class="arch"><div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div><div class="eyebrow">A place to learn, grow and belong</div><h1 data-i18n="heroTitle">Learning Deen.<br>Living with Purpose.</h1><p data-i18n="heroText">Free Islamic education for children in Chaibasa — nurturing faith, knowledge and beautiful character for life.</p><a class="btn" href="#learning" data-i18n="explore">Explore our learning</a><a class="btn ghost" href="#support" data-i18n="supportCta">Support the makhtab</a><button type="button" class="deen-mode-launch hero-deen-launch" id="deenModeLaunchMobile">☪ <span>Open Deen Companion</span><span class="hero-deen-arrow" aria-hidden="true">↗</span></button></section>
 <section class="jama-showcase" id="jamaMasjidShowcase" aria-labelledby="jamaMasjidTitle">
  <div class="jama-inner">
   <div class="jama-copy">
@@ -1813,7 +1821,7 @@ document.getElementById("locateMe").addEventListener("click",()=>{
   if(!target||!target.closest)return;
   if(target.closest("#menuTrigger")){event.preventDefault();event.stopImmediatePropagation();setMenu(!document.body.classList.contains("sidebar-open"));return;}
   if(target.closest("#sidebarClose")||target.closest("#sidebarBackdrop")){event.preventDefault();event.stopImmediatePropagation();setMenu(false);return;}
-  if(target.closest("#deenModeLaunch")){event.preventDefault();event.stopImmediatePropagation();setDeen(true);return;}
+  if(target.closest("#deenModeLaunch")||target.closest("#deenModeLaunchMobile")){event.preventDefault();event.stopImmediatePropagation();setDeen(true);return;}
   if(target.closest("#deenBack")){event.preventDefault();event.stopImmediatePropagation();setDeen(false);return;}
   if(target.closest("#siteSidebar a"))setMenu(false);
  },true);
