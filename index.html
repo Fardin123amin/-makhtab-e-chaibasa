@@ -995,6 +995,24 @@ body.night-mode .header-language-wrap:after{color:#ff7777}
 @keyframes deenProgress{0%{transform:translateX(-150%)}100%{transform:translateX(390%)}}
 @media(max-width:600px){.deen-transition-orbit{width:155px;height:155px;margin:-77px}.orbit-two{width:195px;height:195px;margin:-97px}.deen-transition-caption{font-size:9px;top:calc(42% + 100px)}}
 @media(prefers-reduced-motion:reduce){.deen-transition-curtain:before,.deen-transition-mark,.deen-transition-mark:before,.deen-transition-mark:after,.deen-transition-orbit,.deen-transition-subcaption,.deen-transition-caption,.deen-transition-progress span{animation:none!important}}
+
+/* Split-opening emerald and gold stage curtains */
+.deen-transition-curtain{background:transparent;overflow:hidden;transition:opacity .28s ease,visibility .28s ease}
+.deen-transition-curtain:before{z-index:2;pointer-events:none}
+.deen-curtain-panel{position:absolute;z-index:1;top:0;bottom:0;width:50.2%;background:linear-gradient(100deg,#061b13 0%,#0c3022 22%,#174631 68%,#0b281d 100%);box-shadow:inset 0 0 55px #0008,inset 0 0 0 1px #d8b96e35}
+.curtain-left{left:0;border-right:2px solid #c9a45d;transform:translateX(0)}
+.curtain-right{right:0;border-left:2px solid #c9a45d;transform:translateX(0);background:linear-gradient(260deg,#061b13 0%,#0c3022 22%,#174631 68%,#0b281d 100%)}
+.deen-curtain-panel:before{content:"";position:absolute;inset:0;opacity:.28;background:repeating-linear-gradient(90deg,transparent 0 24px,#d8b96e18 25px,#0002 27px,transparent 30px);box-shadow:inset 0 0 30px #0008}
+.deen-curtain-panel:after{content:"";position:absolute;top:0;bottom:0;width:5px;background:linear-gradient(180deg,transparent,#e9ce88 18%,#f7e5b5 50%,#c49b50 82%,transparent);box-shadow:0 0 22px #e9ce8870}
+.curtain-left:after{right:0}.curtain-right:after{left:0}
+.deen-transition-mark,.deen-transition-orbit,.deen-transition-caption,.deen-transition-subcaption,.deen-transition-progress{z-index:3}
+.deen-transition-curtain.opening .curtain-left{animation:deenCurtainLeft 1.05s cubic-bezier(.72,0,.22,1) forwards}
+.deen-transition-curtain.opening .curtain-right{animation:deenCurtainRight 1.05s cubic-bezier(.72,0,.22,1) forwards}
+.deen-transition-curtain.opening .deen-transition-mark,.deen-transition-curtain.opening .deen-transition-orbit,.deen-transition-curtain.opening .deen-transition-caption,.deen-transition-curtain.opening .deen-transition-subcaption,.deen-transition-curtain.opening .deen-transition-progress{animation:deenStageFade .55s ease forwards}
+@keyframes deenCurtainLeft{0%{transform:translateX(0)}100%{transform:translateX(-102%)}}
+@keyframes deenCurtainRight{0%{transform:translateX(0)}100%{transform:translateX(102%)}}
+@keyframes deenStageFade{to{opacity:0;transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){.deen-transition-curtain.opening .curtain-left,.deen-transition-curtain.opening .curtain-right{animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -1147,7 +1165,7 @@ document.querySelectorAll(".teacher-toggle").forEach(button=>button.addEventList
 
 /* Deen Companion interactions */
 const deenMode=document.getElementById("deenMode");
-const deenCurtain=document.createElement("div");deenCurtain.className="deen-transition-curtain";deenCurtain.innerHTML='<div class="deen-transition-orbit orbit-one"></div><div class="deen-transition-orbit orbit-two"></div><div class="deen-transition-mark" aria-hidden="true">۞</div><div class="deen-transition-caption">Learn · Remember · Pray</div><div class="deen-transition-subcaption">Preparing your peaceful space…</div><div class="deen-transition-progress"><span></span></div>';document.body.appendChild(deenCurtain);
+const deenCurtain=document.createElement("div");deenCurtain.className="deen-transition-curtain";deenCurtain.innerHTML='<div class="deen-curtain-panel curtain-left"></div><div class="deen-curtain-panel curtain-right"></div><div class="deen-transition-orbit orbit-one"></div><div class="deen-transition-orbit orbit-two"></div><div class="deen-transition-mark" aria-hidden="true">۞</div><div class="deen-transition-caption">Learn · Remember · Pray</div><div class="deen-transition-subcaption">Preparing your peaceful space…</div><div class="deen-transition-progress"><span></span></div>';document.body.appendChild(deenCurtain);
 let deenTransitionTimer=0;
 function setDeenMode(active,animate=true){
  clearTimeout(deenTransitionTimer);
@@ -1163,8 +1181,9 @@ function setDeenMode(active,animate=true){
    document.body.classList.add("deen-mode-active");
    requestAnimationFrame(()=>requestAnimationFrame(()=>deenMode.classList.remove("deen-entering")));
    window.scrollTo(0,0);
-   deenTransitionTimer=setTimeout(()=>deenCurtain.classList.remove("active"),180);
-  },3000);
+   deenCurtain.classList.add("opening");
+   deenTransitionTimer=setTimeout(()=>{deenCurtain.classList.remove("active","opening");},1050);
+  },2000);
  }else{
   deenMode.classList.add("deen-leaving");
   deenTransitionTimer=setTimeout(()=>{
