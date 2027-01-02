@@ -1565,7 +1565,7 @@ function applyTheme(night){
  document.body.classList.toggle("night-mode",night);
  [themeToggle,headerThemeToggle].forEach(button=>{if(!button)return;button.setAttribute("aria-pressed",String(night));const icon=button.querySelector("[aria-hidden='true']");if(icon)icon.textContent=night?"☀":"☾";});
  const lang=document.documentElement.lang==="hi"?"hi":document.documentElement.lang==="ur"?"ur":"en";
- const label=themeToggle.querySelector("[data-i18n='nightMode']");
+ const label=themeToggle?.querySelector("[data-i18n='nightMode']");
  if(label)label.textContent=night?(lang==="hi"?"डे मोड":lang==="ur"?"دن کا موڈ":"Day mode"):translations[lang].nightMode;
  if(headerThemeToggle)headerThemeToggle.setAttribute("aria-label",night?"Switch to day mode":"Switch to night mode");
 }
@@ -1621,6 +1621,10 @@ function setDeenMode(active,animate=true){
  }
 }
 document.getElementById("deenModeLaunch").addEventListener("click",()=>{
+ if(location.hash!=="#deen-companion")history.pushState({deenMode:true},"","#deen-companion");
+ setDeenMode(true);
+});
+document.getElementById("deenModeLaunchMobile")?.addEventListener("click",()=>{
  if(location.hash!=="#deen-companion")history.pushState({deenMode:true},"","#deen-companion");
  setDeenMode(true);
 });
@@ -1822,42 +1826,6 @@ document.getElementById("locateMe").addEventListener("click",()=>{
 
 </script>
 
-<script>
-/* Emergency navigation recovery handlers */
-(function(){
- const menu=document.getElementById("menuTrigger");
- const sidebar=document.getElementById("siteSidebar");
- const backdrop=document.getElementById("sidebarBackdrop");
- const close=document.getElementById("sidebarClose");
- const deenButton=document.getElementById("deenModeLaunch");
- const deenMode=document.getElementById("deenMode");
- function setMenu(open){
-  document.body.classList.toggle("sidebar-open",open);
-  if(menu){menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close menu":"Open menu");}
-  if(sidebar)sidebar.setAttribute("aria-hidden",String(!open));
- }
- function setDeen(open){
-  if(!deenMode)return;
-  document.body.classList.toggle("deen-mode-active",open);
-  deenMode.hidden=!open;
-  if(open){setMenu(false);window.scrollTo(0,0);}
-  else window.scrollTo(0,0);
-  if(open){if(location.hash!=="#deen-companion")history.replaceState({deenMode:true},"","#deen-companion");}
-  else if(location.hash==="#deen-companion")history.replaceState({deenMode:false},"",location.pathname+location.search);
- }
- document.addEventListener("click",function(event){
-  const target=event.target;
-  if(!target||!target.closest)return;
-  if(target.closest("#menuTrigger")){event.preventDefault();event.stopImmediatePropagation();setMenu(!document.body.classList.contains("sidebar-open"));return;}
-  if(target.closest("#sidebarClose")||target.closest("#sidebarBackdrop")){event.preventDefault();event.stopImmediatePropagation();setMenu(false);return;}
-  if(target.closest("#deenModeLaunch")||target.closest("#deenModeLaunchMobile")){event.preventDefault();event.stopImmediatePropagation();setDeen(true);return;}
-  if(target.closest("#deenBack")){event.preventDefault();event.stopImmediatePropagation();setDeen(false);return;}
-  if(target.closest("#siteSidebar a"))setMenu(false);
- },true);
- document.addEventListener("keydown",function(event){if(event.key==="Escape"){setMenu(false);if(document.body.classList.contains("deen-mode-active"))setDeen(false);}});
- if(menu&&sidebar){menu.setAttribute("aria-expanded","false");sidebar.setAttribute("aria-hidden","true");}
- if(deenMode&&location.hash==="#deen-companion")setDeen(true);
-})();
-</script>
+
 
 </body></html>
