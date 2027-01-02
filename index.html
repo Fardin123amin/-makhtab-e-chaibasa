@@ -1019,6 +1019,48 @@ body.night-mode .jama-copy h2{color:#f2d6b0}body.night-mode .jama-copy p{color:#
 @media(max-width:600px){.hero-masjid-bg{inset:0;height:100%;width:100%;opacity:.32}.hero-masjid-bg img{width:100%;max-width:none;height:100%;object-fit:cover;object-position:center center}.hero{padding-bottom:66px}}
 @media(prefers-reduced-motion:no-preference){.hero-masjid-bg img{animation:heroMasjidAppear 1.8s ease-out both}@keyframes heroMasjidAppear{from{opacity:0;transform:translateY(18px) scale(1.015)}to{opacity:1;transform:translateY(0) scale(1)}}}
 
+
+/* Open Islamic-arch hero frame inspired by the geometric window reference */
+.hero:before,
+.hero:after{
+ content:"";
+ position:absolute;
+ z-index:1;
+ pointer-events:none;
+ border:0;
+ border-radius:0;
+ max-width:none;
+ margin:0;
+ background:linear-gradient(135deg,#d8bd7b,#a98445 48%,#e6d29a);
+ clip-path:polygon(0 100%,0 25%,50% 0,100% 25%,100% 100%,calc(100% - 1px) 100%,calc(100% - 1px) 25.7%,50% 1.2%,1px 25.7%,1px 100%);
+}
+.hero:before{inset:13px 3.2% 0;opacity:.52}
+.hero:after{inset:25px 4.4% 0;opacity:.27;transform:none;width:auto;height:auto;left:auto;top:auto;box-shadow:none}
+.hero .arch{
+ width:min(540px,92vw);
+ margin:0 auto 26px;
+ padding:28px 12px 12px;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
+ transform:none;
+ transition:none;
+}
+.hero .arch:after{display:none}
+.hero .bism{
+ display:inline-block;
+ padding:5px 0;
+ border:0;
+ background:transparent;
+ box-shadow:none;
+ text-shadow:0 2px 12px #03170f99;
+}
+@media(max-width:700px){
+ .hero:before{inset:10px 10px 0;opacity:.46}
+ .hero:after{inset:20px 19px 0;opacity:.23}
+ .hero .arch{width:94vw;padding:24px 8px 10px;margin-bottom:22px}
+}
 </style>
 </head>
 <body>
