@@ -1546,12 +1546,14 @@ function setLanguage(lang){
  document.body.classList.toggle("lang-hi",lang==="hi");document.body.classList.toggle("lang-ur",lang==="ur");
  translateStaticUrdu(lang);
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
- const headerLanguageSelect=document.getElementById("headerLanguageSelect");if(headerLanguageSelect)headerLanguageSelect.value=lang;
+ document.querySelectorAll("#headerLanguageSelect").forEach(select=>select.value=lang);
+ document.querySelectorAll("[data-lang]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.lang===lang)));
  try{localStorage.setItem("makhtab-language",lang)}catch(e){}
  try{document.cookie="makhtab-language="+encodeURIComponent(lang)+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}
 }
-document.addEventListener("click",e=>{const button=e.target.closest("[data-lang]");if(button)setLanguage(button.dataset.lang)});
-document.addEventListener("change",e=>{if(e.target?.id==="headerLanguageSelect")setLanguage(e.target.value)});
+document.addEventListener("click",e=>{const button=e.target.closest("[data-lang]");if(button){e.preventDefault();setLanguage(button.dataset.lang)}},true);
+document.addEventListener("change",e=>{if(e.target?.matches("#headerLanguageSelect"))setLanguage(e.target.value)},true);
+window.addEventListener("storage",e=>{if(e.key==="makhtab-language"&&["en","hi","ur"].includes(e.newValue))setLanguage(e.newValue)});
 let initialLanguage="en";
 try{initialLanguage=localStorage.getItem("makhtab-language")||initialLanguage}catch(e){}
 try{const match=document.cookie.match(/(?:^|;\\s*)makhtab-language=([^;]+)/);if(match&&!localStorage.getItem("makhtab-language"))initialLanguage=decodeURIComponent(match[1])}catch(e){}
