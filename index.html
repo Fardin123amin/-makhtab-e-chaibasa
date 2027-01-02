@@ -1113,6 +1113,27 @@ body.night-mode .jama-copy h2{color:#f2d6b0}body.night-mode .jama-copy p{color:#
  .hero:before{opacity:.72}
  .hero:after{opacity:.38}
 }
+
+/* Precisely mirrored mosque-gate outline, centred and spanning the hero width */
+.hero:before,
+.hero:after{
+ inset:0;
+ width:100%;
+ height:100%;
+ background-position:center top;
+ background-size:100% 100%;
+}
+.hero:before{
+ opacity:.82;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cpath d='M0 600 C0 545 0 505 0 455 C0 400 24 360 65 340 C105 320 145 342 180 345 C155 305 155 265 178 225 C205 180 245 170 290 178 C288 130 312 100 345 72 C390 32 440 30 480 70 C530 120 550 150 600 0 C650 150 670 120 720 70 C760 30 810 32 855 72 C888 100 912 130 910 178 C955 170 995 180 1022 225 C1045 265 1045 305 1020 345 C1055 342 1095 320 1135 340 C1176 360 1200 400 1200 455 C1200 505 1200 545 1200 600' fill='none' stroke='%23d8bd7b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.hero:after{
+ opacity:.43;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cpath d='M18 600 C18 545 18 505 18 455 C18 410 40 378 78 360 C112 344 150 360 194 362 C175 322 175 286 198 250 C225 212 260 204 312 210 C312 166 335 138 365 110 C405 72 450 70 485 108 C535 160 555 180 600 38 C645 180 665 160 715 108 C750 70 795 72 835 110 C865 138 888 166 888 210 C940 204 975 212 1002 250 C1025 286 1025 322 1006 362 C1050 360 1088 344 1122 360 C1160 378 1182 410 1182 455 C1182 505 1182 545 1182 600' fill='none' stroke='%23ead9aa' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media(max-width:700px){
+ .hero:before,.hero:after{inset:0;width:100%;height:100%;background-size:100% 100%}
+}
 </style>
 </head>
 <body>
