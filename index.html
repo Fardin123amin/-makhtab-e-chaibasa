@@ -1061,6 +1061,32 @@ body.night-mode .jama-copy h2{color:#f2d6b0}body.night-mode .jama-copy p{color:#
  .hero:after{inset:20px 19px 0;opacity:.23}
  .hero .arch{width:94vw;padding:24px 8px 10px;margin-bottom:22px}
 }
+
+/* Three-lobed pointed mosque-gate crown: fine nested curves */
+.hero:before,
+.hero:after{
+ inset:8px 2.8% 0;
+ border:0;
+ border-radius:0;
+ background-color:transparent;
+ background-repeat:no-repeat;
+ background-position:center top;
+ background-size:100% 100%;
+ clip-path:none;
+}
+.hero:before{
+ opacity:.78;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520' preserveAspectRatio='none'%3E%3Cpath d='M8 520V180 Q8 150 40 145 Q85 140 100 95 Q115 50 155 55 Q195 60 220 105 Q245 150 300 145 Q355 140 390 90 Q425 40 470 48 Q515 56 535 105 Q555 150 600 145 Q645 150 665 105 Q685 56 730 48 Q775 40 810 90 Q845 140 900 145 Q955 150 980 105 Q1005 60 1045 55 Q1085 50 1100 95 Q1115 140 1160 145 Q1192 150 1192 180V520' fill='none' stroke='%23d8bd7b' stroke-width='2.2'/%3E%3Cpath d='M30 520V190 Q30 168 58 164 Q105 158 122 115 Q140 75 170 80 Q205 84 230 125 Q255 165 305 164 Q360 160 405 108 Q440 68 475 72 Q515 76 540 125 Q560 165 600 164 Q640 165 660 125 Q685 76 725 72 Q760 68 795 108 Q840 160 895 164 Q945 165 970 125 Q995 84 1030 80 Q1060 75 1078 115 Q1095 158 1142 164 Q1170 168 1170 190V520' fill='none' stroke='%23c9a45d' stroke-opacity='.75' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+.hero:after{
+ opacity:.48;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520' preserveAspectRatio='none'%3E%3Cpath d='M55 520V205 Q55 180 82 176 Q130 170 150 132 Q170 94 195 100 Q230 105 255 145 Q280 180 320 180 Q375 180 420 130 Q460 85 490 92 Q535 100 555 145 Q575 180 600 180 Q625 180 645 145 Q665 100 710 92 Q740 85 780 130 Q825 180 880 180 Q920 180 945 145 Q970 105 1005 100 Q1030 94 1050 132 Q1070 170 1118 176 Q1145 180 1145 205V520' fill='none' stroke='%23ead9aa' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+@media(max-width:700px){
+ .hero:before,.hero:after{inset:7px 8px 0;background-size:100% 100%}
+ .hero:before{opacity:.72}
+ .hero:after{opacity:.42}
+}
 </style>
 </head>
 <body>
