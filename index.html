@@ -1087,6 +1087,32 @@ body.night-mode .jama-copy h2{color:#f2d6b0}body.night-mode .jama-copy p{color:#
  .hero:before{opacity:.72}
  .hero:after{opacity:.42}
 }
+
+/* Match the user's hand-drawn multi-lobed mosque-gate silhouette */
+.hero:before,
+.hero:after{
+ inset:0 2.5% 0;
+ border:0;
+ border-radius:0;
+ background-color:transparent;
+ background-repeat:no-repeat;
+ background-position:center top;
+ background-size:100% 100%;
+ clip-path:none;
+}
+.hero:before{
+ opacity:.82;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cpath d='M42 600 C42 555 22 520 24 450 C26 395 45 360 75 340 C105 320 145 342 180 345 C155 305 155 265 178 225 C205 180 245 170 290 178 C288 130 312 100 345 72 C370 48 385 22 400 0 C415 35 440 58 470 82 C505 110 520 140 522 178 C565 166 600 180 625 212 C655 248 665 290 655 332 C700 312 738 328 770 360 C805 395 820 440 812 492 C806 535 805 565 798 600' fill='none' stroke='%23d8bd7b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.hero:after{
+ opacity:.45;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cpath d='M68 600 C68 550 50 520 52 452 C54 405 70 375 95 358 C122 340 155 357 192 360 C170 320 173 280 195 245 C220 210 252 198 310 204 C310 160 330 128 360 102 C382 82 392 58 400 36 C414 66 438 84 462 106 C490 132 500 160 500 204 C548 192 580 205 605 236 C630 268 638 300 628 350 C672 330 708 346 740 376 C770 406 785 448 778 492 C773 535 772 566 766 600' fill='none' stroke='%23ead9aa' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media(max-width:700px){
+ .hero:before,.hero:after{inset:0 1% 0;background-size:100% 100%}
+ .hero:before{opacity:.72}
+ .hero:after{opacity:.38}
+}
 </style>
 </head>
 <body>
