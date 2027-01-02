@@ -1537,10 +1537,25 @@ function translateStaticUrdu(lang){
   }
  });
 }
+const englishSadaqahFlowText={
+ flowEarnings:"Our earnings",
+ flowEarningsNote:"A portion, according to our means",
+ flowSadaqah:"Sadaqah",
+ flowSadaqahNote:"Given with a sincere intention",
+ flowBarakah:"Barakah",
+ flowBarakahNote:"We ask Allah to bless what remains",
+ sadaqahFlowFoot:"Barakah is from Allah; this is a reminder to give sincerely, not a promise of a particular worldly return."
+};
 function setLanguage(lang){
  lang=["en","hi","ur"].includes(lang)?lang:"en";
  const dict=translations[lang]||translations.en;
  document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(dict[key]!==undefined){if(key==="heroTitle"){el.innerHTML=dict[key].replace("\\n","<br>")}else{el.textContent=dict[key]}}});
+ if(lang==="en"){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+   const key=el.dataset.i18n;
+   if(Object.prototype.hasOwnProperty.call(englishSadaqahFlowText,key))el.textContent=englishSadaqahFlowText[key];
+  });
+ }
  document.documentElement.lang=lang==="hi"?"hi":lang==="ur"?"ur":"en";
  document.documentElement.dir=lang==="ur"?"rtl":"ltr";
  document.body.classList.toggle("lang-hi",lang==="hi");document.body.classList.toggle("lang-ur",lang==="ur");
