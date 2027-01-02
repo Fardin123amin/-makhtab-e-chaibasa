@@ -1283,6 +1283,36 @@ body.night-mode .deen-feature-desc{color:#c5b8ae}
 body.night-mode .deen-feature-icon{background:linear-gradient(145deg,#5b1d24,#210e12);color:#f4d9a1;box-shadow:0 4px 0 #090909}
 body.night-mode .deen-hub-back{background:#211819;color:#f1dfc2;border-color:#743b3b}
 @media(max-width:700px){.deen-feature-grid{grid-template-columns:1fr;gap:14px;margin:22px auto 32px}.deen-feature-card{min-height:155px;padding:20px}.deen-feature-icon{width:42px;height:42px;margin-bottom:12px}}
+
+/* Each Deen Companion feature is a separate full-screen in-app page */
+.deen-feature-panel.active{
+ display:block!important;
+ position:fixed;
+ z-index:1200;
+ top:65px;
+ right:0;
+ bottom:0;
+ left:0;
+ width:100%;
+ max-width:none;
+ height:auto;
+ margin:0;
+ padding:28px max(20px,calc((100% - 940px)/2)) 60px;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ background:radial-gradient(ellipse at 50% 0,#eee2c6,#f7f3e9 58%,#e9e2d1);
+ animation:deenPageEnter .28s ease both;
+}
+.deen-feature-panel.active .deen-hub-back{margin-bottom:24px}
+@keyframes deenPageEnter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+body.night-mode .deen-feature-panel.active{background:radial-gradient(ellipse at 50% 0,#321b1c,#151011 65%,#0b0909)}
+@media(max-width:700px){
+ .deen-feature-panel.active{top:65px;padding:20px 16px 48px}
+ .deen-feature-panel.active .deen-section-heading{margin-bottom:18px}
+}
 </style>
 </head>
 <body>
@@ -1493,7 +1523,7 @@ window.addEventListener("popstate",syncDeenModeFromUrl);
 window.addEventListener("hashchange",syncDeenModeFromUrl);
 syncDeenModeFromUrl();
 
-/* Deen Companion hub navigation: show only the selected tool */
+/* Deen Companion: open each feature as its own full-screen page */
 (function(){
  const home=document.getElementById("deenHome");
  const grid=document.getElementById("deenFeatureGrid");
@@ -1501,24 +1531,30 @@ syncDeenModeFromUrl();
  if(!home||!grid||!panels.length)return;
  panels.forEach(panel=>{
   const back=document.createElement("button");
-  back.type="button";back.className="deen-hub-back";back.textContent="← All features";
+  back.type="button";
+  back.className="deen-hub-back";
+  back.textContent="← All features";
   back.addEventListener("click",showHub);
   panel.insertBefore(back,panel.firstChild);
  });
  function showHub(){
-  home.hidden=false;grid.hidden=false;
-  panels.forEach(p=>{p.classList.remove("active");p.style.display="none"});
-  document.getElementById("deenFeatureGrid").scrollIntoView({behavior:"smooth",block:"start"});
+  home.hidden=false;
+  grid.hidden=false;
+  panels.forEach(p=>{p.classList.remove("active");p.style.display="none";});
+ }
+ function openFeature(target){
+  const panel=document.getElementById(target);
+  if(!panel)return;
+  home.hidden=true;
+  grid.hidden=true;
+  panels.forEach(p=>{p.classList.remove("active");p.style.display="none";});
+  panel.style.display="block";
+  panel.classList.add("active");
+  panel.scrollTop=0;
  }
  grid.addEventListener("click",event=>{
   const card=event.target.closest("[data-deen-target]");
-  if(!card)return;
-  const target=document.getElementById(card.dataset.deenTarget);
-  if(!target)return;
-  home.hidden=true;grid.hidden=true;
-  panels.forEach(p=>{p.classList.remove("active");p.style.display="none"});
-  target.style.display="block";target.classList.add("active");
-  target.scrollIntoView({behavior:"smooth",block:"start"});
+  if(card)openFeature(card.dataset.deenTarget);
  });
  showHub();
 })();
