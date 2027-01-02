@@ -1236,6 +1236,33 @@ body.night-mode .jama-copy h2{color:#f2d6b0}body.night-mode .jama-copy p{color:#
  .hero:before{opacity:.86;filter:drop-shadow(0 0 4px #e8c77c77)}
  .hero:after{opacity:.5}
 }
+
+/* Remove all decorative hero borders and arch outlines */
+.hero:before,
+.hero:after,
+.hero .arch:before,
+.hero .arch:after{
+ display:none!important;
+ content:none!important;
+ border:0!important;
+ box-shadow:none!important;
+ background:none!important;
+ filter:none!important;
+}
+.hero .arch{
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ outline:0!important;
+ transform:none!important;
+}
+.hero .bism{
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+ background:transparent!important;
+}
 </style>
 </head>
 <body>
