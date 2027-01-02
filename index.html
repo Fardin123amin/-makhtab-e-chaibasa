@@ -1764,7 +1764,7 @@ document.getElementById("locateMe").addEventListener("click",()=>{
   detailContent.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===(document.documentElement.lang==="hi"?"hi":document.documentElement.lang==="ur"?"ur":"en"))));
   themeAction.addEventListener("click",()=>{toggleSiteTheme();const n=document.body.classList.contains("night-mode");detailContent.querySelector(".settings-theme-icon").textContent=n?"☀":"☾";detailContent.querySelector(".settings-theme-label").textContent=n?"Day mode":"Night mode";detailContent.querySelector(".settings-switch").classList.toggle("on",n)});
   const fontChoice=detailContent.querySelector("#arabicFontChoice"),sizeChoice=detailContent.querySelector("#duaArabicSize"),sizeValue=detailContent.querySelector("#duaArabicSizeValue");
-  const savedFont=localStorage.getItem("makhtab-arabic-font")||"Noto Naskh Arabic";
+  const savedFont=localStorage.getItem("makhtab-arabic-font")||"Al Qalam Quran Majeed";
   const savedSize=Math.min(48,Math.max(20,Number(localStorage.getItem("makhtab-dua-arabic-size"))||28));
   function applyArabicFont(font){document.documentElement.style.setProperty("--arabic-font-family",'"'+font+'"');}
   function applyDuaArabicSize(size){document.documentElement.style.setProperty("--dua-arabic-size",size+"px");}
