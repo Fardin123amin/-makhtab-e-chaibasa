@@ -908,6 +908,29 @@ body.night-mode .header-actions .deen-mode-launch{box-shadow:0 4px 0 #74151b,0 7
 }
 @media(max-width:370px){.header-actions .deen-mode-launch{padding:9px 8px;font-size:9px}.nav-brand-group{gap:7px}.brand b{font-size:12px}}
 
+
+/* Focused sidebar detail popups */
+.detail-overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(2,17,12,.72);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.detail-overlay.is-visible{opacity:1;visibility:visible}
+.detail-dialog{position:relative;width:min(760px,100%);max-height:min(84vh,850px);overflow:auto;border:1px solid #c9a45d99;border-radius:20px;background:linear-gradient(145deg,#fffdf6,#eee6d4);color:#263b2e;box-shadow:0 28px 90px #0008, inset 0 1px 0 #fff;transform:translateY(18px) scale(.97);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.detail-overlay.is-visible .detail-dialog{transform:translateY(0) scale(1)}
+.detail-dialog-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:15px 20px;background:linear-gradient(110deg,#174b39,#0b2c23);border-bottom:1px solid #c9a45d88}
+.detail-kicker{font:10px Arial,sans-serif;letter-spacing:.17em;color:#e7ca83}
+.detail-close{width:34px;height:34px;border:1px solid #d6b96f88;border-radius:50%;background:#ffffff12;color:#f8edcf;font-size:25px;line-height:1;cursor:pointer}
+.detail-dialog-content{padding:clamp(18px,4vw,34px)}
+.detail-dialog-content>section{padding:0!important}
+.detail-dialog-content .wrap{width:100%;max-width:none;padding:0;margin:0}
+.detail-dialog-content .section-head{margin-bottom:22px}
+.detail-dialog-content .about{gap:25px}
+.detail-dialog-content .support-panel{margin:0}
+.detail-dialog-content h2{margin-top:4px}
+body.detail-open{overflow:hidden}
+body.night-mode .detail-dialog{background:linear-gradient(145deg,#171313,#080808);color:#f0eaea;border-color:#b52a32}
+body.night-mode .detail-dialog-head{background:linear-gradient(110deg,#242424,#080808);border-color:#a51f28}
+body.night-mode .detail-kicker{color:#ff7777}
+body.night-mode .detail-close{border-color:#b52a32;color:#ff7777}
+body.night-mode .detail-dialog-content .soft{background:#111}
+@media(max-width:600px){.detail-overlay{padding:12px}.detail-dialog{max-height:88vh;border-radius:15px}.detail-dialog-head{padding:12px 16px}.detail-dialog-content{padding:18px 15px}.detail-dialog-content .about{grid-template-columns:1fr;gap:18px}.detail-dialog-content .community-cards,.detail-dialog-content .cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1177,7 +1200,28 @@ document.getElementById("locateMe").addEventListener("click",()=>{
  const setOpen=open=>{document.body.classList.toggle("sidebar-open",open);trigger.setAttribute("aria-expanded",String(open));sidebar.setAttribute("aria-hidden",String(!open));trigger.setAttribute("aria-label",open?"Close menu":"Open menu")};
  trigger.addEventListener("click",()=>setOpen(!document.body.classList.contains("sidebar-open")));
  close.addEventListener("click",()=>setOpen(false));backdrop.addEventListener("click",()=>setOpen(false));
- sidebar.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>setOpen(false)));
+ const detailOverlay=document.createElement("div");
+ detailOverlay.className="detail-overlay";detailOverlay.id="detailOverlay";detailOverlay.setAttribute("aria-hidden","true");
+ detailOverlay.innerHTML='<div class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-dialog-head"><span class="detail-kicker">MAKHTAB-E-CHAIBASA</span><button type="button" class="detail-close" aria-label="Close details">×</button></div><div class="detail-dialog-content"></div></div>';
+ document.body.appendChild(detailOverlay);
+ const detailContent=detailOverlay.querySelector(".detail-dialog-content"),detailClose=detailOverlay.querySelector(".detail-close");
+ const closeDetails=()=>{detailOverlay.classList.remove("is-visible");detailOverlay.setAttribute("aria-hidden","true");document.body.classList.remove("detail-open")};
+ const openDetails=(link)=>{
+  const targetId=(link.getAttribute("href")||"").slice(1),source=document.getElementById(targetId);
+  if(!source)return;
+  const copy=source.cloneNode(true);copy.removeAttribute("id");
+  copy.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+  detailContent.replaceChildren(copy);
+  const heading=copy.querySelector("h1,h2,h3");
+  if(heading){heading.id="detailTitle";detailOverlay.querySelector(".detail-dialog").setAttribute("aria-labelledby","detailTitle")}
+  else detailOverlay.querySelector(".detail-dialog").removeAttribute("aria-labelledby");
+  setOpen(false);detailOverlay.classList.add("is-visible");detailOverlay.setAttribute("aria-hidden","false");document.body.classList.add("detail-open");
+  detailClose.focus();
+ };
+ sidebar.querySelectorAll("a").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();openDetails(link)}));
+ detailClose.addEventListener("click",closeDetails);
+ detailOverlay.addEventListener("click",e=>{if(e.target===detailOverlay)closeDetails()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetails()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
  document.getElementById("deenModeLaunch")?.addEventListener("click",()=>setOpen(false));
  document.getElementById("themeToggle")?.addEventListener("click",()=>setOpen(false));
